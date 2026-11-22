@@ -268,8 +268,12 @@ function LongFormItem({
 
       <p className="mt-1 text-xs text-muted">
         <span>{project.client}</span>
-        <span className="mx-1.5 opacity-40">·</span>
-        <span>{project.category}</span>
+        {!project.client.toLowerCase().includes(project.category.toLowerCase()) && (
+          <>
+            <span className="mx-1.5 opacity-40">·</span>
+            <span>{project.category}</span>
+          </>
+        )}
         {project.metric && (
           <>
             <span className="mx-1.5 opacity-40">·</span>
