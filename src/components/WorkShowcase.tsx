@@ -193,7 +193,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
                 {filteredShortForm.map((project, idx) => (
                   <ShortFormItem
                     key={project.id}
@@ -237,6 +237,7 @@ function LongFormItem({
         <img
           src={thumb}
           alt={project.title}
+          referrerPolicy="no-referrer"
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.025] transition-[opacity,transform] duration-400 ease-out"
         />
 
@@ -246,9 +247,11 @@ function LongFormItem({
           </div>
         </div>
 
-        <span className="absolute bottom-3 right-3 font-mono text-[11px] tabular-nums px-2 py-0.5 rounded bg-[#08080a]/75 backdrop-blur-sm text-[#f2f0eb]/90">
-          {project.duration}
-        </span>
+        {project.duration && (
+          <span className="absolute bottom-3 right-3 font-mono text-[11px] tabular-nums px-2 py-0.5 rounded bg-[#08080a]/75 backdrop-blur-sm text-[#f2f0eb]/90">
+            {project.duration}
+          </span>
+        )}
       </div>
 
       {/* Clean Editorial Caption Below Frame */}
@@ -256,9 +259,11 @@ function LongFormItem({
         <h4 className="text-base sm:text-[17px] font-medium text-fg group-hover:text-accent transition-colors">
           {project.title}
         </h4>
-        <span className="font-mono text-[11px] text-muted tabular-nums shrink-0">
-          {project.year}
-        </span>
+        {project.year && (
+          <span className="font-mono text-[11px] text-muted tabular-nums shrink-0">
+            {project.year}
+          </span>
+        )}
       </div>
 
       <p className="mt-1 text-xs text-muted">
@@ -301,6 +306,7 @@ function ShortFormItem({
         <img
           src={thumb}
           alt={project.title}
+          referrerPolicy="no-referrer"
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.025] transition-[opacity,transform] duration-400 ease-out"
         />
 
@@ -314,13 +320,13 @@ function ShortFormItem({
 
         <div className="absolute bottom-3 inset-x-3.5 flex items-center justify-between gap-2 font-mono text-[10px] text-[#f2f0eb]/85 tabular-nums">
           <span>{project.platform || project.category}</span>
-          <span>{project.duration}</span>
+          {project.duration && <span>{project.duration}</span>}
         </div>
       </div>
 
       {/* Caption below vertical frame */}
       <div className="mt-3">
-        <h4 className="text-sm font-medium text-fg leading-snug line-clamp-1 group-hover:text-accent transition-colors">
+        <h4 className="text-sm font-medium text-fg leading-snug line-clamp-2 group-hover:text-accent transition-colors">
           {project.title}
         </h4>
         <p className="mt-0.5 text-xs text-muted truncate">
