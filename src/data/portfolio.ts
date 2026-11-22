@@ -126,15 +126,15 @@ export const PORTFOLIO = {
     {
       id: "lf-mag-sk-ka",
       title: "Mag-SK Ka?",
-      client: "Original Film",
+      client: "Short Film",
       format: "long-form",
       category: "Short Film",
       youtubeUrl: "https://www.youtube.com/watch?v=vLisvVQG6QI",
-      role: "Writer, Director & Editor",
+      role: "Film Editor",
       tools: ["DaVinci Resolve"],
       description:
-        "Original narrative film written, directed, and edited by Ben Hernandez—crafted from script to final picture, sound, and grade.",
-      deliverables: ["Screenwriting & Direction", "Narrative Edit", "Sound & Color Grade"],
+        "Narrative short film edited in close collaboration with the director and writers—shaping pacing, scene rhythm, sound, and color to bring their vision to life.",
+      deliverables: ["Narrative Edit", "Pacing & Assembly", "Sound & Color Grade"],
     },
     {
       id: "lf-tyrese-haliburton-challenge",
