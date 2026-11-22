@@ -12,9 +12,9 @@ export interface VideoProject {
   thumbnail?: string;
   duration: string;
   year: string;
-  /** Highlight metric shown on the card, e.g. "1.2M Views" or "68% Avg Retention" */
+  /** Highlight metric shown on the project, e.g. "1.2M views" */
   metric?: string;
-  /** Platform badge for short-form videos, e.g. "Reels", "TikTok", "Shorts" */
+  /** Platform label for short-form videos, e.g. "Reels", "TikTok", "Shorts" */
   platform?: string;
   role: string;
   tools: string[];
@@ -26,7 +26,6 @@ export interface ServiceItem {
   id: string;
   number: string;
   title: string;
-  subtitle: string;
   description: string;
   idealFor: string;
   deliverables: string[];
@@ -44,13 +43,11 @@ export interface ToolItem {
   code: string;
   category: string;
   role: string;
-  accent: string;
 }
 
 export interface SkillItem {
   title: string;
   description: string;
-  tags: string[];
 }
 
 export interface SocialLink {
@@ -70,36 +67,36 @@ export const PORTFOLIO = {
   profile: {
     name: "Ben Rivera",
     monogram: "BR",
-    role: "Video Editor & Post-Production Specialist",
-    availability: "Available for Freelance & Full-Time",
+    role: "Video Editor",
+    availability: "Available for freelance & full-time roles",
     location: "Remote · Worldwide",
     email: "hello@benrivera.studio",
     bookingUrl: "https://cal.com",
     /** Optional Web3Forms access key (free at https://web3forms.com) for live contact form delivery */
     web3FormsAccessKey: "",
     headline: {
-      prefix: "Crafting",
-      emphasis: "cinematic",
-      suffix: "cuts that hold attention.",
+      prefix: "Video editing shaped around",
+      emphasis: "rhythm, story,",
+      suffix: "and retention.",
     },
     subheadline:
-      "I edit high-retention YouTube documentaries, commercial brand films, and scroll-stopping short-form reels—combining narrative pacing, sound design, and film-grade color.",
+      "I cut long-form YouTube documentaries, brand films, and vertical short-form series—handling narrative assembly, sound design, motion graphics, and final color.",
     bio: [
-      "I'm a dedicated video editor focused on turning raw footage into stories people actually finish watching. Whether it's a 20-minute YouTube deep-dive or a 45-second vertical hook, every frame, cut, and sound cue is intentional.",
-      "Clients work with me for reliable communication, fast turnarounds, and an editor's instinct for pacing, structure, and visual polish—so you can focus on creating while post-production runs like clockwork.",
+      "I work with creators, founders, and production teams to turn raw hours of footage into tight, watchable films. Whether it's a 15-minute documentary or a 30-second vertical cut, the job is the same: earn the next second.",
+      "Clients keep coming back because post-production stays predictable—organized bins, clear review rounds on Frame.io, and reliable delivery without hand-holding.",
     ],
     stats: [
-      { value: "120+", label: "Videos Delivered" },
+      { value: "120+", label: "Edits Delivered" },
       { value: "18M+", label: "Organic Views" },
-      { value: "48h", label: "Avg. First Cut" },
-      { value: "4K", label: "Color & Sound Ready" },
+      { value: "48h", label: "Typical First Cut" },
+      { value: "16:9 / 9:16", label: "Native Delivery" },
     ],
   },
 
   showreel: {
     id: "showreel-2026",
-    title: "2026 Director's Cut & Editing Showreel",
-    client: "Selected Highlights",
+    title: "2026 Editing Showreel",
+    client: "Selected Commercial & Creator Work",
     format: "long-form" as VideoFormat,
     category: "Showreel",
     youtubeUrl: "https://www.youtube.com/watch?v=eRsGyueVLvQ",
@@ -107,11 +104,11 @@ export const PORTFOLIO = {
       "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1600&q=85",
     duration: "01:42",
     year: "2026",
-    metric: "Showreel · 4K 24fps",
-    role: "Lead Editor, Colorist & Sound Designer",
+    metric: "4K · 24fps",
+    role: "Editor, Colorist & Sound Design",
     tools: ["Premiere Pro", "DaVinci Resolve", "After Effects"],
     description:
-      "A curated montage of my strongest commercial edits, narrative YouTube documentaries, motion graphics sequences, and high-retention short-form reels.",
+      "Selected cuts from commercial brand films, long-form YouTube documentaries, and short-form social campaigns.",
     deliverables: ["Offline & Online Edit", "Color Grading", "Sound Design", "Motion Titles"],
   },
 
@@ -125,7 +122,7 @@ export const PORTFOLIO = {
     // --- LONG-FORM (16:9) ---
     {
       id: "lf-midnight-atelier",
-      title: "Midnight Atelier — Brand Documentary",
+      title: "Midnight Atelier",
       client: "Vespera Watch Co.",
       format: "long-form",
       category: "Commercial",
@@ -134,17 +131,17 @@ export const PORTFOLIO = {
         "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1400&q=80",
       duration: "03:18",
       year: "2026",
-      metric: "420K Launch Views",
+      metric: "420K views",
       role: "Lead Editor & Colorist",
       tools: ["DaVinci Resolve", "Premiere Pro", "Audition"],
       description:
-        "A moody, tactile brand film following master watchmakers through late-night assembly. Built around rhythmic macro sound design and warm tungsten film emulation.",
-      deliverables: ["16:9 Hero Film", "30s & 15s Cutdowns", "Film Emulation Grade", "5.1 / Stereo Mix"],
+        "Brand film following watchmakers through late-night assembly. Cut around macro mechanical foley and a restrained tungsten film grade.",
+      deliverables: ["16:9 Hero Film", "30s & 15s Cutdowns", "Color Grade", "Stereo Mix"],
     },
     {
       id: "lf-creator-doc",
-      title: "Inside the 72-Hour Tokyo Film Challenge",
-      client: "Kaito Frames (YouTube)",
+      title: "72 Hours Shooting on 16mm in Tokyo",
+      client: "Kaito Frames",
       format: "long-form",
       category: "YouTube",
       youtubeUrl: "https://www.youtube.com/watch?v=R6MlUcmOul8",
@@ -152,12 +149,12 @@ export const PORTFOLIO = {
         "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1400&q=80",
       duration: "14:52",
       year: "2026",
-      metric: "1.4M Views · 64% AVD",
-      role: "Narrative Editor & Motion Designer",
+      metric: "1.4M views · 64% AVD",
+      role: "Narrative Editor & Motion",
       tools: ["Premiere Pro", "After Effects"],
       description:
-        "Fast-paced documentary-style YouTube edit engineered with a 30-second cold open, custom map animations, and seamless J/L-cut pacing to sustain watch time.",
-      deliverables: ["Story Assembly", "Custom Map & UI Graphics", "Sound Effects Layering", "YouTube Master"],
+        "Documentary-style YouTube edit structured with a tight 30-second cold open, custom map sequences, and clean J/L-cut dialogue pacing.",
+      deliverables: ["Story Assembly", "Map & Title Graphics", "SFX Layering", "4K YouTube Master"],
     },
     {
       id: "lf-sound-of-steel",
@@ -170,16 +167,16 @@ export const PORTFOLIO = {
         "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80",
       duration: "08:40",
       year: "2025",
-      metric: "Vimeo Staff Pick Style",
-      role: "Offline/Online Editor & Sound Designer",
+      metric: "Short Doc",
+      role: "Editor & Sound Design",
       tools: ["DaVinci Resolve", "After Effects"],
       description:
-        "Mini-documentary exploring minimalist acoustic spaces. Focused on deliberate breathing room, layered ambient room tone, and restrained typographic chapter cards.",
-      deliverables: ["Narrative Cut", "Bespoke Soundscape", "Color Pipeline", "Festival DCP & Web Master"],
+        "Mini-documentary profiling acoustic architects. Built with deliberate breathing room, layered room tone, and quiet typographic chapters.",
+      deliverables: ["Narrative Cut", "Soundscape Mix", "Color Pipeline", "Web Master"],
     },
     {
       id: "lf-product-reveal",
-      title: "Aero One — Flagship Product Launch",
+      title: "Aero One — Product Launch",
       client: "Nordic Audio",
       format: "long-form",
       category: "Commercial",
@@ -188,19 +185,19 @@ export const PORTFOLIO = {
         "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=1400&q=80",
       duration: "01:45",
       year: "2025",
-      metric: "3.8x Campaign ROAS",
-      role: "Commercial Editor & Motion Compositor",
+      metric: "3.8x ROAS",
+      role: "Commercial Editor",
       tools: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
       description:
-        "High-energy commercial reveal combining match-cut transitions, beat-synced percussive cuts, and sleek kinetic typography for a flagship headphone launch.",
-      deliverables: ["Hero Commercial", "Kinetic Spec Callouts", "Paid Social Cutdowns"],
+        "Product reveal combining match cuts, percussive rhythm, and minimal spec callouts for a flagship headphone release.",
+      deliverables: ["Hero Commercial", "Spec Callouts", "Paid Social Cutdowns"],
     },
 
     // --- SHORT-FORM (9:16) ---
     {
       id: "sf-hook-breakdown",
-      title: "Why Most Brand Ads Fail in 3 Seconds",
-      client: "Growth Lab Founder",
+      title: "Why Most Brand Ads Lose You in 3 Seconds",
+      client: "Growth Lab",
       format: "short-form",
       category: "Retention",
       platform: "Reels",
@@ -209,16 +206,16 @@ export const PORTFOLIO = {
         "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80",
       duration: "00:48",
       year: "2026",
-      metric: "2.1M Views",
-      role: "Short-Form Editor & Motion Designer",
+      metric: "2.1M views",
+      role: "Short-Form Editor",
       tools: ["Premiere Pro", "After Effects"],
       description:
-        "Talking-head authority reel elevated with custom UI callouts, tactile paper/film overlays, dynamic sound risers, and clean editorial captions.",
-      deliverables: ["9:16 Master", "Custom Motion Graphics", "Dynamic Captions"],
+        "Founder breakdown edited with custom UI callouts, clean editorial captions, and restrained sound risers.",
+      deliverables: ["9:16 Master", "Motion Callouts", "Captions"],
     },
     {
       id: "sf-coffee-cinema",
-      title: "6AM Espresso Ritual — Speed Ramp Reel",
+      title: "6AM Espresso Ritual",
       client: "Roast & Co.",
       format: "short-form",
       category: "Brand Reel",
@@ -228,12 +225,12 @@ export const PORTFOLIO = {
         "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
       duration: "00:24",
       year: "2026",
-      metric: "890K Views · 14% Share Rate",
-      role: "Editor, Sound Designer & Colorist",
+      metric: "890K views",
+      role: "Editor & Sound Design",
       tools: ["DaVinci Resolve", "Premiere Pro"],
       description:
-        "Sensory micro-commercial using optical-flow speed ramps, layered foley (grinder, steam wand, ceramic clink), and rich Kodak 2383 color tones.",
-      deliverables: ["Speed-Ramp Edit", "Custom Foley Mix", "Vertical Color Grade"],
+        "Sensory micro-commercial using optical-flow speed ramps, tactile foley, and warm 2383 film tones.",
+      deliverables: ["Speed-Ramp Cut", "Foley Mix", "Vertical Color Grade"],
     },
     {
       id: "sf-podcast-clip",
@@ -247,12 +244,12 @@ export const PORTFOLIO = {
         "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80",
       duration: "00:56",
       year: "2026",
-      metric: "1.1M Views",
+      metric: "1.1M views",
       role: "Short-Form Editor",
       tools: ["Premiere Pro", "After Effects"],
       description:
-        "Multi-cam podcast highlight recut for maximum narrative punch with clean B-roll inserts, subtle punch-ins, and studio-level vocal cleanup.",
-      deliverables: ["Multi-Cam Recut", "Vocal Mastering", "Animated Subtitles"],
+        "Multi-cam podcast excerpt tightened for narrative flow with contextual B-roll and clean vocal mastering.",
+      deliverables: ["Multi-Cam Recut", "Vocal Cleanup", "Subtitles"],
     },
     {
       id: "sf-streetwear-drop",
@@ -266,12 +263,12 @@ export const PORTFOLIO = {
         "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
       duration: "00:31",
       year: "2025",
-      metric: "Sold Out in 4 Hours",
-      role: "Editor & Visual Effects",
+      metric: "Launch Teaser",
+      role: "Editor & Compositing",
       tools: ["After Effects", "DaVinci Resolve"],
       description:
-        "High-contrast fashion teaser featuring whip-pan transitions, 16mm film burns, split-screen rhythm, and punchy bass-driven sound design.",
-      deliverables: ["9:16 Teaser", "16mm Film Texture", "Beat-Synced Sound Design"],
+        "High-contrast fashion teaser built with whip-pan match cuts, 16mm texture overlays, and bass-driven pacing.",
+      deliverables: ["9:16 Teaser", "16mm Film Texture", "Sound Design"],
     },
   ] as VideoProject[],
 
@@ -279,64 +276,60 @@ export const PORTFOLIO = {
     {
       id: "long-form-youtube",
       number: "01",
-      title: "Long-Form YouTube & Documentary Editing",
-      subtitle: "Story-driven 16:9 edits built for watch time",
+      title: "Long-Form YouTube & Documentaries",
       description:
-        "End-to-end post-production for creators, podcasts, and documentary channels. I shape raw multi-hour footage into tightly paced narratives with engaging hooks, visual B-roll, and custom graphics.",
-      idealFor: "YouTubers, Documentary Channels & Video Podcasts",
+        "Full post-production for creators, video essays, and documentary channels. I take raw multi-hour shoots and shape the narrative arc, cold open, pacing, B-roll, and final mix.",
+      idealFor: "YouTubers, Documentary Channels, Video Podcasts",
       deliverables: [
-        "Retention-focused narrative structure & cold open",
-        "B-roll sourcing, motion graphics & chapter cards",
-        "Dialogue cleanup, music scoring & SFX layering",
-        "Balanced color grade & 4K YouTube-ready master",
+        "Story assembly & retention-focused cold open",
+        "Custom motion graphics, maps & chapter cards",
+        "Dialogue cleanup, music scoring & SFX",
+        "Color grade & 4K YouTube master",
       ],
-      turnaround: "3–5 days per video",
+      turnaround: "3–5 days",
     },
     {
       id: "short-form-retainers",
       number: "02",
-      title: "Short-Form Content (Reels, TikTok, Shorts)",
-      subtitle: "Scroll-stopping 9:16 edits designed to convert",
+      title: "Short-Form Series (Reels, TikTok, Shorts)",
       description:
-        "High-impact vertical edits for personal brands, founders, and agencies. Every clip is crafted with a strong 3-second visual hook, kinetic typography, and crisp sound design—never generic templates.",
-      idealFor: "Founders, Coaches, Agencies & Social Brands",
+        "Vertical 9:16 edits cut with clear visual hooks, readable typography, and intentional sound design—never recycled templates.",
+      idealFor: "Founders, Personal Brands, Social Teams",
       deliverables: [
-        "Hook-first pacing & seamless jump-cut cleanup",
-        "Custom branded motion graphics & kinetic captions",
-        "Foley sound design & trend-aware music sync",
-        "Multi-platform export (IG Reels, TikTok, YT Shorts)",
+        "Tight hook pacing & clean jump-cut flow",
+        "Custom motion callouts & editorial captions",
+        "Foley SFX & music sync",
+        "9:16 masters ready for IG, TikTok & Shorts",
       ],
-      turnaround: "24–48 hours per reel",
+      turnaround: "24–48 hours",
     },
     {
       id: "commercial-brand-films",
       number: "03",
-      title: "Commercial, Ad Creative & Brand Films",
-      subtitle: "Agency-level polish for product launches & campaigns",
+      title: "Commercial & Brand Films",
       description:
-        "Cinematic brand stories, launch trailers, and performance ad variations engineered to elevate brand perception and drive measurable clicks and conversions.",
-      idealFor: "DTC Brands, Startups, Production Houses",
+        "Hero launch films and performance cutdowns for product releases and brand campaigns, delivered across every aspect ratio your media plan needs.",
+      idealFor: "Brands, Startups, Agencies",
       deliverables: [
-        "Hero brand film + 30s / 15s / 6s ad cutdowns",
-        "16:9, 4:5, and 9:16 aspect-ratio versioning",
-        "Custom kinetic title cards & product callouts",
-        "Frame.io timestamped review & clean handover",
+        "Hero film + 30s / 15s / 6s cutdowns",
+        "16:9, 4:5, and 9:16 versioning",
+        "Kinetic title cards & product callouts",
+        "Frame.io review & clean project handover",
       ],
-      turnaround: "4–7 days per campaign",
+      turnaround: "4–7 days",
     },
     {
       id: "color-sound-finishing",
       number: "04",
-      title: "Color Grading & Sound Design Finishing",
-      subtitle: "Turn a good rough cut into a cinema-grade release",
+      title: "Color Grading & Sound Finishing",
       description:
-        "Already have an edit locked? I handle DaVinci Resolve color pipelines, film print emulation, vocal mastering, and immersive foley soundscapes to give your project a theatrical finish.",
-      idealFor: "Filmmakers, Agencies & Post-Production Teams",
+        "Already have picture lock? I handle DaVinci Resolve color management, film print emulation, vocal mastering, and layered foley soundscapes.",
+      idealFor: "Filmmakers, Agencies, Post Teams",
       deliverables: [
-        "LOG / RAW color management & shot matching",
-        "Custom look development & film grain texture",
-        "Broadcast-standard loudness normalization (-14 LUFS)",
-        "Layered ambience, risers, hits & clean stems",
+        "LOG / RAW color pipeline & shot matching",
+        "Look development & subtle film grain",
+        "Loudness mastering (-14 LUFS web standard)",
+        "Clean dialogue, music & SFX stems",
       ],
       turnaround: "2–3 days",
     },
@@ -345,27 +338,27 @@ export const PORTFOLIO = {
   workflow: [
     {
       step: "01",
-      title: "Brief & Footage Ingest",
+      title: "Ingest & Brief",
       description:
-        "Share your raw footage, references, and goals via Google Drive or Frame.io. I organize proxies, sync audio, and align on tone before cutting.",
+        "Send raw footage and references via Drive or Frame.io. I build proxies, sync audio, and align on tone before cutting.",
     },
     {
       step: "02",
       title: "Story & Rough Cut",
       description:
-        "I build the narrative spine first—tightening pacing, crafting the hook, and selecting the strongest takes so the story lands effortlessly.",
+        "Narrative structure comes first—nailing the hook, trimming dead weight, and locking the rhythm of the piece.",
     },
     {
       step: "03",
-      title: "Motion, Color & Sound",
+      title: "Motion, Sound & Color",
       description:
-        "Once the rhythm is dialed in, I layer custom motion graphics, foley sound design, licensed music, and film-grade color in DaVinci Resolve.",
+        "Layer custom graphics, foley sound design, licensed score, and balanced film color in DaVinci Resolve.",
     },
     {
       step: "04",
-      title: "Review & Final Delivery",
+      title: "Review & Delivery",
       description:
-        "Leave frame-accurate comments on Frame.io. After revisions, you receive crisp 4K masters, vertical cutdowns, and clean project files if needed.",
+        "Leave frame-accurate notes on Frame.io. Once approved, receive 4K masters and vertical cutdowns.",
     },
   ] as WorkflowStep[],
 
@@ -374,43 +367,37 @@ export const PORTFOLIO = {
       name: "Adobe Premiere Pro",
       code: "Pr",
       category: "Primary NLE",
-      role: "Long-form narrative editing, multi-cam podcasts, and fast-turnaround short-form workflows.",
-      accent: "#9999FF",
+      role: "Long-form narrative editing, multi-cam podcasts, and fast social turnarounds.",
     },
     {
       name: "DaVinci Resolve Studio",
       code: "Dv",
       category: "Color & Finishing",
-      role: "Node-based color grading, LOG/RAW pipelines, film emulation, and Fairlight audio finishing.",
-      accent: "#E2B46D",
+      role: "Node-based grading, LOG/RAW pipelines, film emulation, and Fairlight audio.",
     },
     {
       name: "Adobe After Effects",
       code: "Ae",
       category: "Motion Graphics",
-      role: "Custom kinetic typography, UI animations, 3D camera tracking, map visuals, and VFX cleanup.",
-      accent: "#B892FF",
+      role: "Kinetic typography, UI callouts, 3D camera tracking, and cleanup.",
     },
     {
       name: "Adobe Audition",
       code: "Au",
-      category: "Audio & Sound",
-      role: "Dialogue de-noising, EQ/compression chains, foley layering, and loudness mastering.",
-      accent: "#4CE0B3",
+      category: "Audio & Mixing",
+      role: "Dialogue de-noising, vocal EQ/compression chains, and loudness mastering.",
     },
     {
       name: "Frame.io",
       code: "Fr",
-      category: "Client Review",
-      role: "Frame-accurate timestamped feedback, version comparisons, and seamless cloud delivery.",
-      accent: "#7C8BFF",
+      category: "Review Pipeline",
+      role: "Timestamped client feedback, version comparisons, and cloud delivery.",
     },
     {
       name: "CapCut Pro",
       code: "Cc",
       category: "Rapid Social",
-      role: "High-velocity vertical social edits and agile creator retainers when speed is paramount.",
-      accent: "#E5E5E5",
+      role: "Agile vertical edits for high-volume creator schedules.",
     },
   ] as ToolItem[],
 
@@ -418,38 +405,32 @@ export const PORTFOLIO = {
     {
       title: "Narrative Pacing & Retention",
       description:
-        "Structuring cold opens, visual pattern interrupts, and emotional arcs that keep viewers watching from second one to the final frame.",
-      tags: ["Cold Opens", "Story Assembly", "AVD Optimization"],
+        "Structuring cold opens, visual pattern interrupts, and emotional beats that sustain watch time.",
     },
     {
-      title: "Short-Form Hook Engineering",
+      title: "Short-Form Hook Structure",
       description:
-        "Designing vertical edits for Reels, TikTok, and Shorts with kinetic rhythm, readable typography, and zero wasted frames.",
-      tags: ["9:16 Framing", "Kinetic Captions", "Speed Ramps"],
+        "Vertical 9:16 framing, kinetic captions, and rhythmic cuts built for mobile feeds.",
     },
     {
       title: "Cinematic Color Grading",
       description:
-        "Balancing multi-camera LOG footage, protecting skin tones, and building cohesive film-inspired looks in DaVinci Resolve.",
-      tags: ["Shot Matching", "Film Emulation", "Skin Tone Balance"],
+        "Matching multi-camera LOG footage, protecting skin tones, and developing cohesive film looks.",
     },
     {
       title: "Sound Design & Mixing",
       description:
-        "Elevating visuals with tactile foley, atmospheric risers, clean vocal chains, and seamless music transitions.",
-      tags: ["Foley & SFX", "Vocal Cleanup", "Music Scoring"],
+        "Tactile foley, atmospheric transitions, clean dialogue chains, and seamless music edits.",
     },
     {
-      title: "Motion Graphics & Visuals",
+      title: "Motion Graphics & Titles",
       description:
-        "Building bespoke lower thirds, animated data callouts, UI recreations, and clean title sequences in After Effects.",
-      tags: ["Title Sequences", "UI Callouts", "Keyframing"],
+        "Minimalist lower thirds, animated data callouts, UI recreations, and clean title sequences.",
     },
     {
-      title: "Reliable Client Pipeline",
+      title: "Organized Post Pipeline",
       description:
-        "Organized project bins, proxy workflows for 4K/6K footage, clear communication, and on-time delivery across time zones.",
-      tags: ["Proxy Workflows", "Frame.io", "On-Time Delivery"],
+        "Clean bin structures, 4K/6K proxy workflows, clear communication, and dependable deadlines.",
     },
   ] as SkillItem[],
 
