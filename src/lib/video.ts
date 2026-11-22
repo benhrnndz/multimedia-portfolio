@@ -8,7 +8,6 @@ export function extractYouTubeId(urlOrId: string): string | null {
   const trimmed = urlOrId.trim();
   if (!trimmed) return null;
 
-  // Already a raw 11-character YouTube ID
   if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
     return trimmed;
   }
@@ -45,31 +44,76 @@ export function extractYouTubeId(urlOrId: string): string | null {
 }
 
 /**
- * Builds a clean, privacy-enhanced YouTube embed URL.
+ * Extracts a Google Drive file ID from standard share or preview URLs.
  */
-export function getYouTubeEmbedUrl(urlOrId: string, autoplay = true): string | null {
-  const id = extractYouTubeId(urlOrId);
-  if (!id) return null;
+export function extractGoogleDriveId(urlString: string): string | null {
+  const trimmed = urlString.trim();
+  if (!trimmed) return null;
 
-  const params = new URLSearchParams({
-    autoplay: autoplay ? "1" : "0",
-    rel: "0",
-    modestbranding: "1",
-    playsinline: "1",
-  });
+  try {
+    const url = new URL(trimmed);
+    const host = url.hostname.replace(/^www\./, "");
+    if (host !== "drive.google.com") return null;
 
-  return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
+    const fileMatch = url.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (fileMatch?.[1]) return fileMatch[1];
+
+    const idParam = url.searchParams.get("id");
+    if (idParam && /^[a-zA-Z0-9_-]+$/.test(idParam)) return idParam;
+  } catch {
+    return null;
+  }
+
+  return null;
 }
 
 /**
- * Returns the custom thumbnail if provided, otherwise falls back to YouTube's
- * high-resolution thumbnail automatically.
+ * Builds an embeddable player URL for YouTube or Google Drive links.
  */
-export function getVideoThumbnail(youtubeUrl: string, customThumbnail?: string): string {
-  if (customThumbnail) return customThumbnail;
-  const id = extractYouTubeId(youtubeUrl);
-  if (id) {
-    return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+export function getVideoEmbedUrl(urlOrId: string, autoplay = true): string | null {
+  const driveId = extractGoogleDriveId(urlOrId);
+  if (driveId) {
+    return `https://drive.google.com/file/d/${driveId}/preview`;
   }
+
+  const ytId = extractYouTubeId(urlOrId);
+  if (ytId) {
+    const params = new URLSearchParams({
+      autoplay: autoplay ? "1" : "0",
+      rel: "0",
+      modestbranding: "1",
+      playsinline: "1",
+    });
+    return `https://www.youtube-nocookie.com/embed/${ytId}?${params.toString()}`;
+  }
+
+  return null;
+}
+
+/**
+ * Returns the custom thumbnail if provided, otherwise resolves a thumbnail
+ * automatically from Google Drive or YouTube.
+ */
+export function getVideoThumbnail(videoUrl: string, customThumbnail?: string): string {
+  if (customThumbnail) return customThumbnail;
+
+  const driveId = extractGoogleDriveId(videoUrl);
+  if (driveId) {
+    return `https://lh3.googleusercontent.com/d/${driveId}=w1200`;
+  }
+
+  const ytId = extractYouTubeId(videoUrl);
+  if (ytId) {
+    return `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+  }
+
   return "";
+}
+
+/**
+ * Returns a human-readable platform name for the video link.
+ */
+export function getVideoSourceLabel(videoUrl: string): string {
+  if (extractGoogleDriveId(videoUrl)) return "Google Drive";
+  return "YouTube";
 }
