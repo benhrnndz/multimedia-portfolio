@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MotionConfig } from "framer-motion";
+import { IntroSplash } from "@/components/IntroSplash";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { WorkShowcase } from "@/components/WorkShowcase";
@@ -28,7 +29,8 @@ export default function HomePage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#08080a] text-[#f2f0eb]">
+      <div className="min-h-screen bg-bg text-fg">
+        <IntroSplash />
         <Navbar />
         <main>
           <Hero onPlayShowreel={handleOpenShowreel} />
