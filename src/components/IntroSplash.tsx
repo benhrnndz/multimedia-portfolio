@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PORTFOLIO } from "@/data/portfolio";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const CINEMA_EASE = [0.76, 0, 0.24, 1] as const;
 const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
@@ -11,7 +12,6 @@ export function IntroSplash() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // Respect reduced motion preference immediately
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setVisible(false);
       return;
@@ -21,7 +21,7 @@ export function IntroSplash() {
 
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 1650);
+    }, 1950);
 
     return () => {
       window.clearTimeout(timer);
@@ -42,90 +42,75 @@ export function IntroSplash() {
           key="cinema-intro"
           initial={{ y: 0 }}
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.72, ease: CINEMA_EASE }}
+          transition={{ duration: 0.78, ease: CINEMA_EASE }}
           onClick={() => setVisible(false)}
-          className="fixed inset-0 z-[100] bg-[#08080a] text-[#f2f0eb] flex flex-col items-center justify-center select-none cursor-pointer"
+          className="fixed inset-0 z-[100] bg-[#160c05] text-[#f8f3ea] flex flex-col items-center justify-center select-none cursor-pointer overflow-hidden"
           aria-label="Opening title sequence"
         >
-          {/* Subtle top/bottom letterbox hairline cues */}
-          <div className="pointer-events-none absolute top-8 inset-x-8 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-[#8c8a84] uppercase">
+          {/* Single-hue golden-amber landscape with slow Ken Burns drift */}
+          <motion.img
+            src="/intro-landscape.jpg"
+            alt=""
+            initial={{ scale: 1.09, opacity: 0.72 }}
+            animate={{ scale: 1.01, opacity: 0.92 }}
+            transition={{ duration: 2.1, ease: EASE_OUT_EXPO }}
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+            aria-hidden="true"
+          />
+
+          {/* Warm espresso cinema vignette for editorial contrast */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 48%, rgba(22, 12, 5, 0.28) 0%, rgba(16, 8, 3, 0.64) 62%, rgba(10, 5, 2, 0.86) 100%)",
+            }}
+            aria-hidden="true"
+          />
+
+          {/* Top letterbox cue */}
+          <div className="pointer-events-none relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 pt-8 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-[#f8f3ea]/75 uppercase">
             <span>{PORTFOLIO.profile.monogram} STUDIO</span>
-            <span className="tabular-nums">24FPS</span>
+            <span className="tabular-nums">24FPS · 4K</span>
           </div>
 
-          {/* Center Emblem & Title */}
-          <div className="flex flex-col items-center">
-            {/* Precision Drawn Aperture Frame + Monogram */}
-            <div className="relative w-20 h-20 flex items-center justify-center">
-              <svg
-                viewBox="0 0 80 80"
-                className="absolute inset-0 w-full h-full"
-                fill="none"
-                aria-hidden="true"
-              >
-                <motion.rect
-                  x="1"
-                  y="1"
-                  width="78"
-                  height="78"
-                  rx="14"
-                  stroke="rgba(242, 240, 235, 0.22)"
-                  strokeWidth="1"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
-                />
-                <motion.rect
-                  x="9"
-                  y="9"
-                  width="62"
-                  height="62"
-                  rx="8"
-                  stroke="#d9a85b"
-                  strokeOpacity="0.6"
-                  strokeWidth="1"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.75, delay: 0.12, ease: EASE_OUT_EXPO }}
-                />
-              </svg>
-
-              <motion.span
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.18, ease: EASE_OUT_EXPO }}
-                className="font-serif italic text-3xl tracking-tight text-[#f2f0eb]"
-              >
-                {PORTFOLIO.profile.monogram}
-              </motion.span>
+          {/* Center Custom Animated BH Playhead Emblem */}
+          <div className="relative z-10 my-auto flex flex-col items-center px-6">
+            <div className="relative w-28 h-28 flex items-center justify-center rounded-2xl bg-[#160c05]/50 backdrop-blur-md border border-[#f8f3ea]/15 shadow-2xl">
+              <BrandLogo
+                animated
+                className="w-20 h-20"
+                primaryColor="#fdf9f2"
+                accentColor="#f3c178"
+              />
             </div>
 
             {/* Name Reveal */}
             <motion.p
               initial={{ opacity: 0, y: 10, letterSpacing: "0.34em" }}
               animate={{ opacity: 1, y: 0, letterSpacing: "0.22em" }}
-              transition={{ duration: 0.65, delay: 0.32, ease: EASE_OUT_EXPO }}
-              className="mt-6 text-xs sm:text-sm font-medium uppercase text-[#f2f0eb]"
+              transition={{ duration: 0.7, delay: 0.42, ease: EASE_OUT_EXPO }}
+              className="mt-7 text-xs sm:text-sm font-medium uppercase text-[#fdf9f2] drop-shadow-sm"
             >
               {PORTFOLIO.profile.name}
             </motion.p>
 
             {/* Hairline Progress Rule */}
-            <div className="mt-4 w-28 h-[1px] bg-white/10 overflow-hidden">
+            <div className="mt-4 w-32 h-[1px] bg-[#f8f3ea]/25 overflow-hidden">
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 1.1, delay: 0.25, ease: EASE_OUT_EXPO }}
+                transition={{ duration: 1.35, delay: 0.28, ease: EASE_OUT_EXPO }}
                 style={{ transformOrigin: "0% 50%" }}
-                className="h-full w-full bg-[#d9a85b]"
+                className="h-full w-full bg-[#f3c178]"
               />
             </div>
 
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.45, delay: 0.5 }}
-              className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8c8a84]"
+              transition={{ duration: 0.5, delay: 0.58 }}
+              className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#f8f3ea]/80"
             >
               {PORTFOLIO.profile.role}
             </motion.p>
@@ -134,9 +119,9 @@ export function IntroSplash() {
           {/* Quiet Skip Hint */}
           <motion.span
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.6 }}
-            transition={{ duration: 0.4, delay: 0.65 }}
-            className="absolute bottom-8 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8c8a84]"
+            animate={{ opacity: 0.75 }}
+            transition={{ duration: 0.4, delay: 0.7 }}
+            className="relative z-10 pb-8 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f8f3ea]/70"
           >
             Click anywhere to skip
           </motion.span>
