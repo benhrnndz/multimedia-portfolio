@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import type { VideoProject } from "@/data/portfolio";
-import { getYouTubeEmbedUrl } from "@/lib/video";
+import { getVideoEmbedUrl, getVideoSourceLabel } from "@/lib/video";
 
 interface VideoModalProps {
   project: VideoProject | null;
@@ -53,7 +53,8 @@ export function VideoModal({
     };
   });
 
-  const embedUrl = project ? getYouTubeEmbedUrl(project.youtubeUrl, true) : null;
+  const embedUrl = project ? getVideoEmbedUrl(project.youtubeUrl, true) : null;
+  const sourceLabel = project ? getVideoSourceLabel(project.youtubeUrl) : "YouTube";
   const isVertical = project?.format === "short-form";
 
   return (
@@ -90,8 +91,12 @@ export function VideoModal({
                 </span>
                 <span className="opacity-35">/</span>
                 <span>{project.category}</span>
-                <span className="opacity-35">/</span>
-                <span>{project.duration}</span>
+                {project.duration && (
+                  <>
+                    <span className="opacity-35">/</span>
+                    <span>{project.duration}</span>
+                  </>
+                )}
               </div>
 
               <div className="flex items-center gap-2">
@@ -158,7 +163,7 @@ export function VideoModal({
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-sm text-[#8c8a84] p-6">
-                      Invalid YouTube URL configured for this project.
+                      Invalid video URL configured for this project.
                     </div>
                   )}
                 </div>
@@ -179,7 +184,8 @@ export function VideoModal({
                   </div>
 
                   <p className="mt-1 text-xs text-muted">
-                    {project.client} · {project.role} · {project.year}
+                    {project.client} · {project.role}
+                    {project.year ? ` · ${project.year}` : ""}
                   </p>
 
                   <p className="mt-4 text-sm text-fg-secondary leading-relaxed">
@@ -221,7 +227,7 @@ export function VideoModal({
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-fg hover:text-accent transition-colors ml-auto"
                   >
-                    Watch on YouTube
+                    Watch on {sourceLabel}
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
