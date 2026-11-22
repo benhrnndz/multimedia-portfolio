@@ -17,11 +17,6 @@ export default function HomePage() {
   const [activeProject, setActiveProject] = useState<VideoProject | null>(null);
   const [playlist, setPlaylist] = useState<VideoProject[]>([]);
 
-  const handleOpenShowreel = (reel: VideoProject) => {
-    setPlaylist([reel]);
-    setActiveProject(reel);
-  };
-
   const handleOpenProject = (project: VideoProject, list: VideoProject[]) => {
     setPlaylist(list);
     setActiveProject(project);
@@ -33,7 +28,7 @@ export default function HomePage() {
         <IntroSplash />
         <Navbar />
         <main>
-          <Hero onPlayShowreel={handleOpenShowreel} />
+          <Hero />
           <WorkShowcase onSelectProject={handleOpenProject} />
           <ServicesSection />
           <SkillsToolsSection />
