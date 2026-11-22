@@ -3,100 +3,76 @@
 import { motion } from "framer-motion";
 import { PORTFOLIO } from "@/data/portfolio";
 
+const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
+
 export function SkillsToolsSection() {
   return (
-    <section id="skills" className="relative py-24 sm:py-32 border-t border-white/[0.06]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Header */}
-        <div className="max-w-2xl mb-14">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#e2b46d] mb-3">
-            Skills & Editing Suite
+    <section id="skills" className="relative py-20 sm:py-28 border-t border-white/[0.08]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="mb-14 max-w-xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8c8a84] mb-3">
+            Suite &amp; Craft
           </p>
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] text-[#f5f3ee]">
-            Industry-standard{" "}
-            <span className="font-serif italic font-normal text-[#e2b46d]">
-              tools
-            </span>{" "}
-            backed by editorial craft.
+          <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#f2f0eb]">
+            Tools I work in daily, and the{" "}
+            <span className="font-serif italic font-normal">craft</span> behind them.
           </h2>
         </div>
 
-        {/* Software & Tools */}
-        <div className="mb-16">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#989690] mb-6">
-            Software & Pipeline
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {PORTFOLIO.tools.map((tool, idx) => (
-              <motion.div
-                key={tool.name}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="rounded-2xl border border-white/[0.08] bg-[#0e0e12] p-6 hover:border-white/20 transition-colors"
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center font-mono text-sm font-bold border"
-                    style={{
-                      backgroundColor: `${tool.accent}18`,
-                      borderColor: `${tool.accent}45`,
-                      color: tool.accent,
-                    }}
-                  >
-                    {tool.code}
-                  </div>
-                  <div>
-                    <h3 className="text-base font-semibold text-[#f5f3ee]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Left: Software Specification Table */}
+          <div className="lg:col-span-7">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8c8a84] pb-3 border-b border-white/[0.08]">
+              Software &amp; Pipeline
+            </p>
+            <div>
+              {PORTFOLIO.tools.map((tool, idx) => (
+                <motion.div
+                  key={tool.name}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.35, delay: idx * 0.03, ease: EASE_OUT_EXPO }}
+                  className="py-4 border-b border-white/[0.07] grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline"
+                >
+                  <div className="sm:col-span-5 flex items-baseline gap-3">
+                    <span className="font-mono text-[11px] text-[#d9a85b] w-6 shrink-0">
+                      {tool.code}
+                    </span>
+                    <span className="text-sm font-medium text-[#f2f0eb]">
                       {tool.name}
-                    </h3>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#989690]">
-                      {tool.category}
-                    </p>
+                    </span>
                   </div>
-                </div>
-                <p className="text-sm text-[#989690] leading-relaxed">{tool.role}</p>
-              </motion.div>
-            ))}
+                  <p className="sm:col-span-7 text-xs sm:text-[13px] text-[#8c8a84] leading-relaxed pl-9 sm:pl-0">
+                    {tool.role}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Core Craft & Skills */}
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#989690] mb-6">
-            Core Craft & Capabilities
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {PORTFOLIO.skills.map((skill, idx) => (
-              <motion.div
-                key={skill.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h3 className="text-lg font-semibold text-[#f5f3ee]">
-                    {skill.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-[#989690] leading-relaxed">
+          {/* Right: Core Craft Index */}
+          <div className="lg:col-span-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8c8a84] pb-3 border-b border-white/[0.08]">
+              Core Capabilities
+            </p>
+            <div className="divide-y divide-white/[0.07]">
+              {PORTFOLIO.skills.map((skill, idx) => (
+                <motion.div
+                  key={skill.title}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.35, delay: idx * 0.03, ease: EASE_OUT_EXPO }}
+                  className="py-4"
+                >
+                  <h3 className="text-sm font-medium text-[#f2f0eb]">{skill.title}</h3>
+                  <p className="mt-1 text-xs sm:text-[13px] text-[#8c8a84] leading-relaxed">
                     {skill.description}
                   </p>
-                </div>
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {skill.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.07] text-[#e2b46d]/90"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
