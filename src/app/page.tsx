@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { WorkShowcase } from "@/components/WorkShowcase";
@@ -13,22 +14,37 @@ import type { VideoProject } from "@/data/portfolio";
 
 export default function HomePage() {
   const [activeProject, setActiveProject] = useState<VideoProject | null>(null);
+  const [playlist, setPlaylist] = useState<VideoProject[]>([]);
+
+  const handleOpenShowreel = (reel: VideoProject) => {
+    setPlaylist([reel]);
+    setActiveProject(reel);
+  };
+
+  const handleOpenProject = (project: VideoProject, list: VideoProject[]) => {
+    setPlaylist(list);
+    setActiveProject(project);
+  };
 
   return (
-    <div className="min-h-screen bg-[#070709] text-[#f5f3ee]">
-      <Navbar />
-      <main>
-        <Hero onPlayShowreel={setActiveProject} />
-        <WorkShowcase onSelectProject={setActiveProject} />
-        <ServicesSection />
-        <SkillsToolsSection />
-        <AboutContactSection />
-      </main>
-      <Footer />
-      <VideoModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#08080a] text-[#f2f0eb]">
+        <Navbar />
+        <main>
+          <Hero onPlayShowreel={handleOpenShowreel} />
+          <WorkShowcase onSelectProject={handleOpenProject} />
+          <ServicesSection />
+          <SkillsToolsSection />
+          <AboutContactSection />
+        </main>
+        <Footer />
+        <VideoModal
+          project={activeProject}
+          playlist={playlist}
+          onClose={() => setActiveProject(null)}
+          onNavigate={setActiveProject}
+        />
+      </div>
+    </MotionConfig>
   );
 }
