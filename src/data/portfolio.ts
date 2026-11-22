@@ -10,11 +10,11 @@ export interface VideoProject {
   youtubeUrl: string;
   /** Optional custom poster image URL (if omitted, YouTube thumbnail is used automatically) */
   thumbnail?: string;
-  duration: string;
-  year: string;
-  /** Highlight metric shown on the project, e.g. "1.2M views" */
+  duration?: string;
+  year?: string;
+  /** Optional highlight note shown on the project */
   metric?: string;
-  /** Platform label for short-form videos, e.g. "Reels", "TikTok", "Shorts" */
+  /** Platform label for short-form videos, e.g. "Shorts", "Reels", "TikTok" */
   platform?: string;
   role: string;
   tools: string[];
@@ -60,215 +60,207 @@ export interface SocialLink {
  * ============================================================================
  * PORTFOLIO CONFIGURATION — EDIT THIS FILE TO CUSTOMIZE YOUR ENTIRE WEBSITE
  * ============================================================================
- * Swap out your name, YouTube links, services, tools, and contact details here.
- * Every section of the site reads directly from this file.
  */
 export const PORTFOLIO = {
   profile: {
-    name: "Ben Rivera",
-    monogram: "BR",
-    role: "Video Editor",
-    availability: "Available for freelance & full-time roles",
+    name: "Ben Hernandez",
+    fullName: "Harold Benedict Hernandez",
+    monogram: "BH",
+    role: "Video Editor & Filmmaker",
+    availability: "Available for freelance & part-time roles",
     location: "Remote · Worldwide",
-    email: "hello@benrivera.studio",
-    bookingUrl: "https://cal.com",
+    email: "haroldbenedicthernandez@gmail.com",
+    bookingUrl: "",
     /** Optional Web3Forms access key (free at https://web3forms.com) for live contact form delivery */
     web3FormsAccessKey: "",
     headline: {
-      prefix: "Video editing shaped around",
-      emphasis: "rhythm, story,",
-      suffix: "and retention.",
+      prefix: "Video editing shaped by",
+      emphasis: "story, rhythm,",
+      suffix: "and filmmaking.",
     },
     subheadline:
-      "I cut long-form YouTube documentaries, brand films, and vertical short-form series—handling narrative assembly, sound design, motion graphics, and final color.",
+      "I cut long-form YouTube videos, VSLs, short films, and vertical short-form series—bringing a writer-director's eye for pacing, structure, and visual clarity to every timeline.",
     bio: [
-      "I work with creators, founders, and production teams to turn raw hours of footage into tight, watchable films. Whether it's a 15-minute documentary or a 30-second vertical cut, the job is the same: earn the next second.",
-      "Clients keep coming back because post-production stays predictable—organized bins, clear review rounds on Frame.io, and reliable delivery without hand-holding.",
+      "I'm Harold Benedict Hernandez—most clients know me as Ben. Over the past 3 years, I've delivered 120+ long-form videos and 150+ short-form edits for creators, real estate channels, businesses, and public campaigns.",
+      "Beyond post-production, I write, direct, and edit my own films. Being hands-on with film production gives me a sharper instinct in the edit—understanding story beats, camera intent, and how every cut serves the viewer.",
     ],
     stats: [
-      { value: "120+", label: "Edits Delivered" },
-      { value: "18M+", label: "Organic Views" },
-      { value: "48h", label: "Typical First Cut" },
-      { value: "16:9 / 9:16", label: "Native Delivery" },
+      { value: "120+", label: "Long-Form Videos Delivered" },
+      { value: "150+", label: "Short-Form Videos Delivered" },
+      { value: "3 Years", label: "Editing & Production Experience" },
+      { value: "16:9 / 9:16", label: "Native Format Delivery" },
     ],
-  },
-
-  showreel: {
-    id: "showreel-2026",
-    title: "2026 Editing Showreel",
-    client: "Selected Commercial & Creator Work",
-    format: "long-form" as VideoFormat,
-    category: "Showreel",
-    youtubeUrl: "https://www.youtube.com/watch?v=eRsGyueVLvQ",
-    thumbnail:
-      "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1600&q=85",
-    duration: "01:42",
-    year: "2026",
-    metric: "4K · 24fps",
-    role: "Editor, Colorist & Sound Design",
-    tools: ["Premiere Pro", "DaVinci Resolve", "After Effects"],
-    description:
-      "Selected cuts from commercial brand films, long-form YouTube documentaries, and short-form social campaigns.",
-    deliverables: ["Offline & Online Edit", "Color Grading", "Sound Design", "Motion Titles"],
   },
 
   /**
-   * Add, remove, or reorder your edited videos below.
-   * - Use format: "long-form" for 16:9 videos (YouTube, Commercial, Documentary, Music Videos)
-   * - Use format: "short-form" for 9:16 vertical videos (Reels, TikTok, YouTube Shorts)
-   * - Paste any public or unlisted YouTube link into `youtubeUrl`.
+   * All Long-Form (16:9) and Short-Form (9:16) YouTube edits.
    */
   projects: [
     // --- LONG-FORM (16:9) ---
     {
-      id: "lf-midnight-atelier",
-      title: "Midnight Atelier",
-      client: "Vespera Watch Co.",
+      id: "lf-south-forbes-villas",
+      title: "South Forbes Villas — Premium Lot Tour",
+      client: "The Property Geek",
       format: "long-form",
-      category: "Commercial",
-      youtubeUrl: "https://www.youtube.com/watch?v=YE7VzlLtp-4",
-      thumbnail:
-        "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1400&q=80",
-      duration: "03:18",
-      year: "2026",
-      metric: "420K views",
-      role: "Lead Editor & Colorist",
-      tools: ["DaVinci Resolve", "Premiere Pro", "Audition"],
+      category: "Real Estate",
+      youtubeUrl: "https://www.youtube.com/watch?v=DV8xT1zZyhQ&t=629s",
+      role: "Video Editor",
+      tools: ["DaVinci Resolve"],
       description:
-        "Brand film following watchmakers through late-night assembly. Cut around macro mechanical foley and a restrained tungsten film grade.",
-      deliverables: ["16:9 Hero Film", "30s & 15s Cutdowns", "Color Grade", "Stereo Mix"],
+        "Full property walkthrough highlighting South Forbes Villas in Greenfield-Nuvali-Silang, structured for clear pacing, crisp visual callouts, and viewer retention.",
+      deliverables: ["16:9 YouTube Master", "Property Callouts", "Audio Cleanup & Color"],
     },
     {
-      id: "lf-creator-doc",
-      title: "72 Hours Shooting on 16mm in Tokyo",
-      client: "Kaito Frames",
+      id: "lf-commercial-lot-santa-rosa",
+      title: "Commercial Lot Beside LTO Santa Rosa",
+      client: "The Property Geek",
+      format: "long-form",
+      category: "Real Estate",
+      youtubeUrl: "https://www.youtube.com/watch?v=xLRfaWMMqV8",
+      role: "Video Editor",
+      tools: ["DaVinci Resolve"],
+      description:
+        "Location-focused real estate feature in Greenfield City, Santa Rosa, Laguna—balancing host commentary with establishing B-roll and clean visual pacing.",
+      deliverables: ["16:9 YouTube Master", "B-Roll Sequencing", "Color & Audio Mix"],
+    },
+    {
+      id: "lf-mag-sk-ka",
+      title: "Mag-SK Ka?",
+      client: "Original Film",
+      format: "long-form",
+      category: "Short Film",
+      youtubeUrl: "https://www.youtube.com/watch?v=vLisvVQG6QI",
+      role: "Writer, Director & Editor",
+      tools: ["DaVinci Resolve"],
+      description:
+        "Original narrative film written, directed, and edited by Ben Hernandez—crafted from script to final picture, sound, and grade.",
+      deliverables: ["Screenwriting & Direction", "Narrative Edit", "Sound & Color Grade"],
+    },
+    {
+      id: "lf-tyrese-haliburton-challenge",
+      title: "Tyrese Haliburton Challenge — M. Stickel",
+      client: "M. Stickel",
       format: "long-form",
       category: "YouTube",
-      youtubeUrl: "https://www.youtube.com/watch?v=R6MlUcmOul8",
-      thumbnail:
-        "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1400&q=80",
-      duration: "14:52",
-      year: "2026",
-      metric: "1.4M views · 64% AVD",
-      role: "Narrative Editor & Motion",
-      tools: ["Premiere Pro", "After Effects"],
+      youtubeUrl: "https://www.youtube.com/watch?v=UO6r9WITBT0",
+      role: "Video Editor",
+      tools: ["DaVinci Resolve", "CapCut Pro"],
       description:
-        "Documentary-style YouTube edit structured with a tight 30-second cold open, custom map sequences, and clean J/L-cut dialogue pacing.",
-      deliverables: ["Story Assembly", "Map & Title Graphics", "SFX Layering", "4K YouTube Master"],
+        "High-energy YouTube challenge edit paced for momentum, comedic timing, and clean visual storytelling from hook to payoff.",
+      deliverables: ["YouTube Edit", "Pacing & Sound Effects", "Final 16:9 Export"],
     },
     {
-      id: "lf-sound-of-steel",
-      title: "The Architecture of Silence",
-      client: "Monolith Studios",
+      id: "lf-supercharged-productivity-vsl",
+      title: "Supercharged Productivity (VSL)",
+      client: "Client VSL",
       format: "long-form",
-      category: "Documentary",
-      youtubeUrl: "https://www.youtube.com/watch?v=SkVqJ1SGeL0",
-      thumbnail:
-        "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80",
-      duration: "08:40",
-      year: "2025",
-      metric: "Short Doc",
-      role: "Editor & Sound Design",
-      tools: ["DaVinci Resolve", "After Effects"],
+      category: "VSL & Promo",
+      youtubeUrl: "https://youtu.be/Stdw-4S_C64",
+      role: "Video Editor",
+      tools: ["DaVinci Resolve", "CapCut Pro"],
       description:
-        "Mini-documentary profiling acoustic architects. Built with deliberate breathing room, layered room tone, and quiet typographic chapters.",
-      deliverables: ["Narrative Cut", "Soundscape Mix", "Color Pipeline", "Web Master"],
+        "Video Sales Letter edited for message clarity, visual retention, and persuasive rhythm—keeping complex ideas effortless to follow.",
+      deliverables: ["VSL Assembly", "On-Screen Graphics & Text", "Audio Mastering"],
     },
     {
-      id: "lf-product-reveal",
-      title: "Aero One — Product Launch",
-      client: "Nordic Audio",
+      id: "lf-10k-hour-tracker-walkthrough",
+      title: "$10K Hour Tracker Dashboard Walkthrough",
+      client: "Client Walkthrough",
       format: "long-form",
-      category: "Commercial",
-      youtubeUrl: "https://www.youtube.com/watch?v=WhWc3b3KhnY",
-      thumbnail:
-        "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=1400&q=80",
-      duration: "01:45",
-      year: "2025",
-      metric: "3.8x ROAS",
-      role: "Commercial Editor",
-      tools: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
+      category: "VSL & Promo",
+      youtubeUrl: "https://youtu.be/KndotlQKzdY",
+      role: "Video Editor",
+      tools: ["DaVinci Resolve", "CapCut Pro"],
       description:
-        "Product reveal combining match cuts, percussive rhythm, and minimal spec callouts for a flagship headphone release.",
-      deliverables: ["Hero Commercial", "Spec Callouts", "Paid Social Cutdowns"],
+        "Clean product walkthrough combining screen recordings, smooth zoom-ins, and focused visual highlights to guide viewers through the dashboard.",
+      deliverables: ["Product Walkthrough Edit", "Zoom & UI Highlights", "Clean Vocal Mix"],
     },
 
     // --- SHORT-FORM (9:16) ---
     {
-      id: "sf-hook-breakdown",
-      title: "Why Most Brand Ads Lose You in 3 Seconds",
-      client: "Growth Lab",
+      id: "sf-renting-1-percent",
+      title: "Renting Ka Ba Ngayon? (1% Increase Rule)",
+      client: "The Property Geek",
       format: "short-form",
-      category: "Retention",
-      platform: "Reels",
-      youtubeUrl: "https://www.youtube.com/watch?v=eRsGyueVLvQ",
-      thumbnail:
-        "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80",
-      duration: "00:48",
-      year: "2026",
-      metric: "2.1M views",
-      role: "Short-Form Editor",
-      tools: ["Premiere Pro", "After Effects"],
-      description:
-        "Founder breakdown edited with custom UI callouts, clean editorial captions, and restrained sound risers.",
-      deliverables: ["9:16 Master", "Motion Callouts", "Captions"],
-    },
-    {
-      id: "sf-coffee-cinema",
-      title: "6AM Espresso Ritual",
-      client: "Roast & Co.",
-      format: "short-form",
-      category: "Brand Reel",
-      platform: "TikTok",
-      youtubeUrl: "https://www.youtube.com/watch?v=WhWc3b3KhnY",
-      thumbnail:
-        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
-      duration: "00:24",
-      year: "2026",
-      metric: "890K views",
-      role: "Editor & Sound Design",
-      tools: ["DaVinci Resolve", "Premiere Pro"],
-      description:
-        "Sensory micro-commercial using optical-flow speed ramps, tactile foley, and warm 2383 film tones.",
-      deliverables: ["Speed-Ramp Cut", "Foley Mix", "Vertical Color Grade"],
-    },
-    {
-      id: "sf-podcast-clip",
-      title: "The Unfair Advantage of Storytelling",
-      client: "Founders Unfiltered",
-      format: "short-form",
-      category: "Podcast Clip",
+      category: "Real Estate",
       platform: "Shorts",
-      youtubeUrl: "https://www.youtube.com/watch?v=YE7VzlLtp-4",
-      thumbnail:
-        "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80",
-      duration: "00:56",
-      year: "2026",
-      metric: "1.1M views",
+      youtubeUrl: "https://www.youtube.com/shorts/8QPyCtO1AXk",
       role: "Short-Form Editor",
-      tools: ["Premiere Pro", "After Effects"],
+      tools: ["CapCut Pro", "DaVinci Resolve"],
       description:
-        "Multi-cam podcast excerpt tightened for narrative flow with contextual B-roll and clean vocal mastering.",
-      deliverables: ["Multi-Cam Recut", "Vocal Cleanup", "Subtitles"],
+        "Punchy real estate tip cut for vertical feeds with immediate hook pacing, clean captions, and clear visual emphasis.",
+      deliverables: ["9:16 Vertical Master", "Dynamic Captions", "Audio Polish"],
     },
     {
-      id: "sf-streetwear-drop",
-      title: "Autumn Capsule — Lookbook Teaser",
-      client: "Kuro Apparel",
+      id: "sf-bus-rapid-transit",
+      title: "Bus Rapid Transit in the South (Ayala Nuvali)",
+      client: "The Property Geek",
       format: "short-form",
-      category: "Brand Reel",
-      platform: "Reels",
-      youtubeUrl: "https://www.youtube.com/watch?v=R6MlUcmOul8",
-      thumbnail:
-        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
-      duration: "00:31",
-      year: "2025",
-      metric: "Launch Teaser",
-      role: "Editor & Compositing",
-      tools: ["After Effects", "DaVinci Resolve"],
+      category: "Real Estate",
+      platform: "Shorts",
+      youtubeUrl: "https://www.youtube.com/shorts/IXWI4RjMamo",
+      role: "Short-Form Editor",
+      tools: ["CapCut Pro", "DaVinci Resolve"],
       description:
-        "High-contrast fashion teaser built with whip-pan match cuts, 16mm texture overlays, and bass-driven pacing.",
-      deliverables: ["9:16 Teaser", "16mm Film Texture", "Sound Design"],
+        "Fast-paced infrastructure update highlighting Nuvali and Southmont with tight B-roll cuts and mobile-first typography.",
+      deliverables: ["9:16 Vertical Master", "B-Roll Cutdowns", "Captions & SFX"],
+    },
+    {
+      id: "sf-serin-terraces-tagaytay",
+      title: "Serin Terraces Tagaytay — Ayala Land's Hidden Gem",
+      client: "Dream Homes 101",
+      format: "short-form",
+      category: "Real Estate",
+      platform: "Shorts",
+      youtubeUrl: "https://www.youtube.com/shorts/Zxez7fb5-DU",
+      role: "Short-Form Editor",
+      tools: ["CapCut Pro", "DaVinci Resolve"],
+      description:
+        "Property showcase reel edited to spotlight Serin Terraces Tagaytay with smooth pacing, clean framing, and atmospheric music sync.",
+      deliverables: ["9:16 Showcase Reel", "Music Sync", "Color & Captions"],
+    },
+    {
+      id: "sf-5-reasons-choosing-rest",
+      title: "5 Reasons Thousands Are Choosing Rest",
+      client: "Brand Short",
+      format: "short-form",
+      category: "Commercial",
+      platform: "Shorts",
+      youtubeUrl: "https://youtube.com/shorts/OiGIRRiR1ko?feature=share",
+      role: "Short-Form Editor",
+      tools: ["CapCut Pro", "DaVinci Resolve"],
+      description:
+        "Conversion-focused vertical ad structured around clear numbered beats, crisp pacing, and legible on-screen messaging.",
+      deliverables: ["9:16 Ad Creative", "Text Callouts", "Sound & Pacing"],
+    },
+    {
+      id: "sf-cong-roy-medical-mission",
+      title: "Congressman Roy Gonzales — Medical Mission",
+      client: "Office of Cong. Roy Gonzales",
+      format: "short-form",
+      category: "Public Service",
+      platform: "Reel",
+      youtubeUrl:
+        "https://drive.google.com/file/d/1j2zC-oUXeZ5Xu1PQ4KuLvbptKhubAinr/view?usp=sharing",
+      role: "Short-Form Editor",
+      tools: ["CapCut Pro", "DaVinci Resolve"],
+      description:
+        "Public service highlight reel capturing the Medical Mission community outreach with warm storytelling, clean pacing, and clear visual flow.",
+      deliverables: ["9:16 Highlight Reel", "Event Coverage Cut", "Audio & Color"],
+    },
+    {
+      id: "sf-cong-roy-gas-voucher",
+      title: "Congressman Roy Gonzales — Gas Voucher",
+      client: "Office of Cong. Roy Gonzales",
+      format: "short-form",
+      category: "Public Service",
+      platform: "Shorts",
+      youtubeUrl: "https://youtube.com/shorts/mF8PsNQ2hRM",
+      role: "Short-Form Editor",
+      tools: ["CapCut Pro", "DaVinci Resolve"],
+      description:
+        "Concise social recap of the Gas Voucher initiative cut for clarity, warmth, and immediate audience engagement.",
+      deliverables: ["9:16 Social Recap", "Pacing & Subtitles", "Final Export"],
     },
   ] as VideoProject[],
 
@@ -276,168 +268,155 @@ export const PORTFOLIO = {
     {
       id: "long-form-youtube",
       number: "01",
-      title: "Long-Form YouTube & Documentaries",
+      title: "Long-Form YouTube, VSLs & Real Estate",
       description:
-        "Full post-production for creators, video essays, and documentary channels. I take raw multi-hour shoots and shape the narrative arc, cold open, pacing, B-roll, and final mix.",
-      idealFor: "YouTubers, Documentary Channels, Video Podcasts",
+        "End-to-end editing for YouTube channels, property tours, walkthroughs, and VSLs. I shape raw footage into clear, engaging narratives with tight pacing, B-roll, and clean audio.",
+      idealFor: "YouTubers, Real Estate Channels, Businesses",
       deliverables: [
-        "Story assembly & retention-focused cold open",
-        "Custom motion graphics, maps & chapter cards",
+        "Story assembly & retention-focused pacing",
+        "B-roll sequencing, callouts & clean graphics",
         "Dialogue cleanup, music scoring & SFX",
-        "Color grade & 4K YouTube master",
+        "Color grading & 16:9 YouTube master",
       ],
-      turnaround: "3–5 days",
+      turnaround: "2–5 days",
     },
     {
-      id: "short-form-retainers",
+      id: "short-form-series",
       number: "02",
-      title: "Short-Form Series (Reels, TikTok, Shorts)",
+      title: "Short-Form Series (Shorts, Reels, TikTok)",
       description:
-        "Vertical 9:16 edits cut with clear visual hooks, readable typography, and intentional sound design—never recycled templates.",
-      idealFor: "Founders, Personal Brands, Social Teams",
+        "High-clarity 9:16 vertical edits built for mobile feeds—combining strong opening hooks, readable captions, and purposeful sound design.",
+      idealFor: "Creators, Founders, Brands & Campaigns",
       deliverables: [
-        "Tight hook pacing & clean jump-cut flow",
-        "Custom motion callouts & editorial captions",
-        "Foley SFX & music sync",
-        "9:16 masters ready for IG, TikTok & Shorts",
+        "Hook-first pacing & jump-cut refinement",
+        "Clean captions & visual highlights",
+        "Music sync & sound design",
+        "9:16 exports ready for Shorts, Reels & TikTok",
       ],
       turnaround: "24–48 hours",
     },
     {
-      id: "commercial-brand-films",
+      id: "narrative-short-films",
       number: "03",
-      title: "Commercial & Brand Films",
+      title: "Narrative Editing & Filmmaking",
       description:
-        "Hero launch films and performance cutdowns for product releases and brand campaigns, delivered across every aspect ratio your media plan needs.",
-      idealFor: "Brands, Startups, Agencies",
+        "Story-driven editing informed by hands-on writing, directing, and film production experience—from short films and documentaries to brand stories.",
+      idealFor: "Filmmakers, Agencies & Production Teams",
       deliverables: [
-        "Hero film + 30s / 15s / 6s cutdowns",
-        "16:9, 4:5, and 9:16 versioning",
-        "Kinetic title cards & product callouts",
-        "Frame.io review & clean project handover",
+        "Narrative assembly & dramatic pacing",
+        "Scene rhythm, J/L cuts & emotional flow",
+        "Soundscape layering & dialogue balance",
+        "Cinematic color grade in DaVinci Resolve",
       ],
-      turnaround: "4–7 days",
+      turnaround: "Per project",
     },
     {
-      id: "color-sound-finishing",
+      id: "part-time-retainers",
       number: "04",
-      title: "Color Grading & Sound Finishing",
+      title: "Part-Time & Ongoing Editing Support",
       description:
-        "Already have picture lock? I handle DaVinci Resolve color management, film print emulation, vocal mastering, and layered foley soundscapes.",
-      idealFor: "Filmmakers, Agencies, Post Teams",
+        "Consistent weekly output for channels and teams that need a dependable editor who learns your style, meets deadlines, and keeps post-production moving smoothly.",
+      idealFor: "Growing Channels, Agencies & Content Teams",
       deliverables: [
-        "LOG / RAW color pipeline & shot matching",
-        "Look development & subtle film grain",
-        "Loudness mastering (-14 LUFS web standard)",
-        "Clean dialogue, music & SFX stems",
+        "Dedicated weekly long-form or short-form volume",
+        "Consistent visual style & channel templates",
+        "Direct communication & organized revisions",
+        "Reliable turnaround across ongoing schedules",
       ],
-      turnaround: "2–3 days",
+      turnaround: "Ongoing / Weekly",
     },
   ] as ServiceItem[],
 
   workflow: [
     {
       step: "01",
-      title: "Ingest & Brief",
+      title: "Brief & Footage",
       description:
-        "Send raw footage and references via Drive or Frame.io. I build proxies, sync audio, and align on tone before cutting.",
+        "Share your raw footage, references, and goals. I review the material and align on pacing and tone before cutting.",
     },
     {
       step: "02",
       title: "Story & Rough Cut",
       description:
-        "Narrative structure comes first—nailing the hook, trimming dead weight, and locking the rhythm of the piece.",
+        "I build the narrative spine first—tightening the hook, trimming dead air, and locking the rhythm of the video.",
     },
     {
       step: "03",
-      title: "Motion, Sound & Color",
+      title: "Polish, Sound & Color",
       description:
-        "Layer custom graphics, foley sound design, licensed score, and balanced film color in DaVinci Resolve.",
+        "Add captions, visual callouts, music, sound effects, and balanced color grading in DaVinci Resolve or CapCut Pro.",
     },
     {
       step: "04",
       title: "Review & Delivery",
       description:
-        "Leave frame-accurate notes on Frame.io. Once approved, receive 4K masters and vertical cutdowns.",
+        "You review the cut, request any adjustments, and receive clean, upload-ready 16:9 or 9:16 final masters.",
     },
   ] as WorkflowStep[],
 
   tools: [
     {
-      name: "Adobe Premiere Pro",
-      code: "Pr",
-      category: "Primary NLE",
-      role: "Long-form narrative editing, multi-cam podcasts, and fast social turnarounds.",
-    },
-    {
-      name: "DaVinci Resolve Studio",
+      name: "DaVinci Resolve",
       code: "Dv",
-      category: "Color & Finishing",
-      role: "Node-based grading, LOG/RAW pipelines, film emulation, and Fairlight audio.",
-    },
-    {
-      name: "Adobe After Effects",
-      code: "Ae",
-      category: "Motion Graphics",
-      role: "Kinetic typography, UI callouts, 3D camera tracking, and cleanup.",
-    },
-    {
-      name: "Adobe Audition",
-      code: "Au",
-      category: "Audio & Mixing",
-      role: "Dialogue de-noising, vocal EQ/compression chains, and loudness mastering.",
-    },
-    {
-      name: "Frame.io",
-      code: "Fr",
-      category: "Review Pipeline",
-      role: "Timestamped client feedback, version comparisons, and cloud delivery.",
+      category: "Editing, Color & Audio",
+      role: "Primary suite for long-form edits, narrative films, node-based color grading, and Fairlight audio finishing.",
     },
     {
       name: "CapCut Pro",
       code: "Cc",
-      category: "Rapid Social",
-      role: "Agile vertical edits for high-volume creator schedules.",
+      category: "Short-Form & Social",
+      role: "Fast-turnaround vertical 9:16 edits, dynamic captions, and agile social content pipelines.",
     },
   ] as ToolItem[],
 
   skills: [
     {
-      title: "Narrative Pacing & Retention",
+      title: "Narrative Editing & Pacing",
       description:
-        "Structuring cold opens, visual pattern interrupts, and emotional beats that sustain watch time.",
+        "Shaping raw footage into cohesive stories with strong hooks, clean rhythm, and sustained watch time.",
     },
     {
-      title: "Short-Form Hook Structure",
+      title: "Writing, Directing & Film Production",
       description:
-        "Vertical 9:16 framing, kinetic captions, and rhythmic cuts built for mobile feeds.",
+        "Hands-on filmmaking background that brings story structure, shot awareness, and production fluency into every edit.",
     },
     {
-      title: "Cinematic Color Grading",
+      title: "Short-Form Vertical Editing",
       description:
-        "Matching multi-camera LOG footage, protecting skin tones, and developing cohesive film looks.",
+        "9:16 framing, legible captions, and snappy beat-driven cuts tailored for YouTube Shorts, Reels, and TikTok.",
     },
     {
-      title: "Sound Design & Mixing",
+      title: "Color Grading & Look Development",
       description:
-        "Tactile foley, atmospheric transitions, clean dialogue chains, and seamless music edits.",
+        "Shot matching, natural skin tones, and cohesive cinematic color grading in DaVinci Resolve.",
     },
     {
-      title: "Motion Graphics & Titles",
+      title: "Sound Design & Vocal Clarity",
       description:
-        "Minimalist lower thirds, animated data callouts, UI recreations, and clean title sequences.",
+        "Clean dialogue leveling, music transitions, and purposeful sound effects that elevate every scene.",
     },
     {
-      title: "Organized Post Pipeline",
+      title: "Reliable Remote Collaboration",
       description:
-        "Clean bin structures, 4K/6K proxy workflows, clear communication, and dependable deadlines.",
+        "Clear communication, organized revisions, and dependable delivery for freelance and part-time teams.",
     },
   ] as SkillItem[],
 
   socials: [
-    { label: "YouTube", href: "https://youtube.com", handle: "@benrivera" },
-    { label: "Instagram", href: "https://instagram.com", handle: "@benrivera.edits" },
-    { label: "LinkedIn", href: "https://linkedin.com", handle: "in/benrivera" },
-    { label: "X / Twitter", href: "https://x.com", handle: "@benriveracuts" },
+    {
+      label: "YouTube",
+      href: "https://www.youtube.com/@ben_hrnndz",
+      handle: "@ben_hrnndz",
+    },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/ben_hrnndz/",
+      handle: "@ben_hrnndz",
+    },
+    {
+      label: "TikTok",
+      href: "https://www.tiktok.com/@ben_hrnndz",
+      handle: "@ben_hrnndz",
+    },
   ] as SocialLink[],
 };
