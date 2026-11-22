@@ -17,7 +17,7 @@ export function AboutContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    projectType: "Long-Form YouTube / Documentary",
+    projectType: "Long-Form YouTube / Real Estate / VSL (16:9)",
     message: "",
   });
 
@@ -52,7 +52,7 @@ export function AboutContactSection() {
         setFormData({
           name: "",
           email: "",
-          projectType: "Long-Form YouTube / Documentary",
+          projectType: "Long-Form YouTube / Real Estate / VSL (16:9)",
           message: "",
         });
       } catch {
@@ -67,7 +67,7 @@ export function AboutContactSection() {
       `Project Inquiry (${formData.projectType}) — ${formData.name}`
     );
     const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\n\n${formData.message}`
+      `Name: ${formData.name}\nEmail: ${formData.email}\nScope: ${formData.projectType}\n\n${formData.message}`
     );
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setSubmitted(true);
@@ -91,7 +91,7 @@ export function AboutContactSection() {
               </p>
               <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-fg">
                 Let&apos;s work on your next{" "}
-                <span className="font-serif italic font-normal">release.</span>
+                <span className="font-serif italic font-normal">project.</span>
               </h2>
             </div>
 
@@ -104,13 +104,13 @@ export function AboutContactSection() {
             {/* Direct Contact Rows */}
             <div className="border-t border-line divide-y divide-line">
               <div className="py-3.5 flex items-center justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                     Email
                   </p>
                   <a
                     href={`mailto:${profile.email}`}
-                    className="text-sm text-fg hover:text-accent transition-colors"
+                    className="block text-sm text-fg hover:text-accent transition-colors truncate"
                   >
                     {profile.email}
                   </a>
@@ -118,7 +118,7 @@ export function AboutContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 font-mono text-[11px] text-fg-secondary hover:border-line-strong active:scale-95 transition-[border-color,transform] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 font-mono text-[11px] text-fg-secondary hover:border-line-strong active:scale-95 transition-[border-color,transform] cursor-pointer shrink-0"
                 >
                   {copied ? (
                     <>
@@ -274,20 +274,20 @@ export function AboutContactSection() {
                     }
                     className="w-full rounded-lg border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg focus:border-accent focus:outline-none transition-colors"
                   >
-                    <option value="Long-Form YouTube / Documentary">
-                      Long-Form YouTube / Documentary (16:9)
+                    <option value="Long-Form YouTube / Real Estate / VSL (16:9)">
+                      Long-Form YouTube / Real Estate / VSL (16:9)
                     </option>
-                    <option value="Short-Form Series (Reels / TikTok / Shorts)">
-                      Short-Form Series (Reels / TikTok / Shorts — 9:16)
+                    <option value="Short-Form Series (Shorts / Reels / TikTok — 9:16)">
+                      Short-Form Series (Shorts / Reels / TikTok — 9:16)
                     </option>
-                    <option value="Commercial / Brand Film">
-                      Commercial / Brand Film
+                    <option value="Short Film / Narrative / Production">
+                      Short Film / Narrative / Production
                     </option>
-                    <option value="Color Grading & Sound Finishing">
-                      Color Grading &amp; Sound Finishing
+                    <option value="Part-Time Video Editor Role">
+                      Part-Time Video Editor Role
                     </option>
-                    <option value="Full-Time Video Editor Role">
-                      Full-Time Video Editor Role
+                    <option value="Freelance / Per-Project Editing">
+                      Freelance / Per-Project Editing
                     </option>
                   </select>
                 </div>
@@ -318,7 +318,7 @@ export function AboutContactSection() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-btn-bg text-btn-fg px-6 py-2.5 text-xs font-medium hover:bg-btn-hover active:scale-[0.97] disabled:opacity-60 transition-[background-color,transform] duration-150 ease-out cursor-pointer"
+                    className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[var(--btn-bg)] text-[var(--btn-fg)] px-6 py-2.5 text-xs font-medium hover:bg-[var(--btn-hover)] active:scale-[0.97] disabled:opacity-60 transition-[background-color,color,transform] duration-150 ease-out cursor-pointer"
                   >
                     {submitting ? "Sending..." : "Send inquiry"}
                   </button>
