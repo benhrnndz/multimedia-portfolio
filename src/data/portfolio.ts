@@ -83,6 +83,7 @@ export const PORTFOLIO = {
     bio: [
       "I'm Harold Benedict Hernandez—most clients know me as Ben. Over the past 3 years, I've delivered 120+ long-form videos and 150+ short-form edits for creators, real estate channels, businesses, and public campaigns.",
       "Beyond post-production, I write, direct, and edit my own films. Being hands-on with film production gives me a sharper instinct in the edit—understanding story beats, camera intent, and how every cut serves the viewer.",
+      "I'm also an IT student who builds websites and works with data analytics—bringing a technical, analytical mindset that helps with structured workflows, platform strategy, and understanding what keeps audiences watching.",
     ],
     stats: [
       { value: "120+", label: "Long-Form Videos Delivered" },
