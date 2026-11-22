@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Play, ArrowDownRight, Sparkles } from "lucide-react";
+import { Play, ArrowDown } from "lucide-react";
 import { PORTFOLIO, type VideoProject } from "@/data/portfolio";
 import { getVideoThumbnail } from "@/lib/video";
 
@@ -9,177 +9,142 @@ interface HeroProps {
   onPlayShowreel: (project: VideoProject) => void;
 }
 
+const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
+
 export function Hero({ onPlayShowreel }: HeroProps) {
   const { profile, showreel } = PORTFOLIO;
   const reelThumb = getVideoThumbnail(showreel.youtubeUrl, showreel.thumbnail);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center pt-28 pb-20 overflow-hidden">
-      {/* Ambient cinematic lighting */}
-      <div
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full opacity-20 blur-[140px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(226,180,109,0.55) 0%, rgba(184,139,71,0.12) 45%, transparent 75%)",
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
-        {/* Top Meta Bar */}
+    <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-24">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Top Metadata Line */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-wrap items-center justify-between gap-4 mb-10"
+          transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+          className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-white/[0.08]"
         >
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#f5f3ee]/85">
-              {profile.availability}
-            </span>
+          <div className="inline-flex items-center gap-2.5 text-xs text-[#f2f0eb]/85">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#d9a85b]" aria-hidden="true" />
+            <span>{profile.availability}</span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#989690]">
-            <span>{profile.location}</span>
-            <span className="text-white/20">•</span>
-            <span>24FPS · 4K MASTER</span>
+          <div className="font-mono text-[11px] text-[#8c8a84] tabular-nums">
+            {profile.location}
           </div>
         </motion.div>
 
-        {/* Main Editorial Headline */}
-        <div className="max-w-4xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.08 }}
-            className="text-4xl sm:text-6xl lg:text-[74px] font-semibold tracking-[-0.03em] leading-[1.03] text-[#f5f3ee]"
-          >
-            {profile.headline.prefix}{" "}
-            <span className="font-serif italic font-normal text-[#e2b46d] tracking-normal">
-              {profile.headline.emphasis}
-            </span>{" "}
-            {profile.headline.suffix}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.16 }}
-            className="mt-6 text-base sm:text-lg text-[#989690] max-w-2xl leading-relaxed"
-          >
-            {profile.subheadline}
-          </motion.p>
-
-          {/* Action Buttons */}
+        {/* Editorial Headline */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.24 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            transition={{ duration: 0.55, delay: 0.05, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-8"
           >
-            <button
-              type="button"
-              onClick={() => onPlayShowreel(showreel)}
-              className="group inline-flex items-center gap-3 rounded-full bg-[#e2b46d] text-[#070709] pl-5 pr-6 py-3.5 text-sm font-semibold tracking-wide hover:bg-[#f0c888] transition-all duration-300 cursor-pointer shadow-[0_0_40px_rgba(226,180,109,0.22)]"
-            >
-              <span className="w-7 h-7 rounded-full bg-[#070709] text-[#e2b46d] flex items-center justify-center group-hover:scale-105 transition-transform">
-                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-              </span>
-              Watch Showreel
-              <span className="font-mono text-[11px] opacity-75">{showreel.duration}</span>
-            </button>
+            <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-medium tracking-[-0.035em] leading-[1.03] text-[#f2f0eb]">
+              {profile.headline.prefix}{" "}
+              <span className="font-serif italic font-normal tracking-[-0.01em] text-[#f2f0eb]">
+                {profile.headline.emphasis}
+              </span>{" "}
+              {profile.headline.suffix}
+            </h1>
+          </motion.div>
 
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] text-[#f5f3ee] px-6 py-3.5 text-sm font-medium hover:border-[#e2b46d]/50 hover:bg-white/[0.06] transition-all duration-300"
-            >
-              Explore Selected Work
-              <ArrowDownRight className="w-4 h-4 text-[#e2b46d]" />
-            </a>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-4 space-y-6"
+          >
+            <p className="text-sm sm:text-[15px] text-[#8c8a84] leading-relaxed">
+              {profile.subheadline}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onPlayShowreel(showreel)}
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#f2f0eb] text-[#08080a] pl-4 pr-5 py-2.5 text-xs font-medium hover:bg-white active:scale-[0.97] transition-[background-color,transform] duration-150 ease-out cursor-pointer"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Play Showreel</span>
+                <span className="font-mono text-[11px] text-[#08080a]/60 tabular-nums">
+                  {showreel.duration}
+                </span>
+              </button>
+
+              <a
+                href="#work"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] px-4 py-2.5 text-xs font-medium text-[#f2f0eb]/90 hover:border-white/25 hover:text-white active:scale-[0.97] transition-[border-color,color,transform] duration-150 ease-out"
+              >
+                Selected Work
+                <ArrowDown className="w-3.5 h-3.5 text-[#8c8a84]" />
+              </a>
+            </div>
           </motion.div>
         </div>
 
         {/* Cinema Showreel Frame */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.32 }}
-          className="mt-14"
+          transition={{ duration: 0.65, delay: 0.18, ease: EASE_OUT_EXPO }}
+          className="mt-12 sm:mt-16"
         >
           <button
             type="button"
             onClick={() => onPlayShowreel(showreel)}
-            className="group relative block w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0e12] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#e2b46d]/60"
+            className="group relative block w-full aspect-[16/9] sm:aspect-[21/9] rounded-lg overflow-hidden bg-[#101013] border border-white/[0.09] text-left cursor-pointer active:scale-[0.995] transition-transform duration-200 ease-out focus-visible:outline-none"
             aria-label={`Play ${showreel.title}`}
           >
             <img
               src={reelThumb}
               alt={showreel.title}
-              className="w-full h-full object-cover opacity-75 group-hover:opacity-90 group-hover:scale-[1.03] transition-all duration-700"
+              className="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-[1.02] transition-[opacity,transform] duration-500 ease-out"
             />
 
-            {/* Cinema Vignette */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/35 to-[#070709]/30" />
+            {/* Subtle Cinema Gradient */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#08080a]/90 via-[#08080a]/15 to-transparent" />
 
-            {/* Subtle Viewfinder Corners */}
-            <div className="pointer-events-none absolute top-4 left-4 w-5 h-5 border-t border-l border-white/35" />
-            <div className="pointer-events-none absolute top-4 right-4 w-5 h-5 border-t border-r border-white/35" />
-            <div className="pointer-events-none absolute bottom-4 left-4 w-5 h-5 border-b border-l border-white/35" />
-            <div className="pointer-events-none absolute bottom-4 right-4 w-5 h-5 border-b border-r border-white/35" />
-
-            {/* Top Viewfinder Metadata */}
-            <div className="absolute top-5 left-7 right-7 flex items-center justify-between font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/75">
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                REEL · {showreel.year}
-              </span>
-              <span className="hidden sm:inline">TC 00:00:{showreel.duration.replace(":", ":")}</span>
-            </div>
-
-            {/* Center Play Reticle */}
+            {/* Center Play Trigger */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-[#e2b46d]/60 bg-[#070709]/65 backdrop-blur-md flex items-center justify-center group-hover:scale-110 group-hover:bg-[#e2b46d] group-hover:text-[#070709] text-[#f5f3ee] transition-all duration-500 shadow-2xl">
-                <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-current ml-1" />
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-white/25 bg-[#08080a]/60 backdrop-blur-md flex items-center justify-center text-[#f2f0eb] group-hover:scale-105 group-hover:bg-[#f2f0eb] group-hover:text-[#08080a] group-hover:border-transparent transition-[transform,background-color,color] duration-200 ease-out">
+                <Play className="w-5 h-5 fill-current ml-0.5" />
               </div>
             </div>
 
-            {/* Bottom Caption */}
-            <div className="absolute bottom-5 left-7 right-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            {/* Quiet Bottom Bar */}
+            <div className="absolute bottom-4 sm:bottom-5 inset-x-5 sm:inset-x-6 flex items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#e2b46d] flex items-center gap-1.5">
-                  <Sparkles className="w-3 h-3" />
-                  Featured Showreel
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#d9a85b]">
+                  Showreel · {showreel.year}
                 </p>
-                <p className="text-lg sm:text-xl font-medium text-[#f5f3ee] mt-0.5">
+                <p className="text-base sm:text-lg font-medium text-[#f2f0eb] mt-0.5">
                   {showreel.title}
                 </p>
               </div>
-              <span className="font-mono text-xs text-white/75">
-                {showreel.metric}
+              <span className="font-mono text-xs text-[#f2f0eb]/75 tabular-nums">
+                {showreel.duration} · {showreel.metric}
               </span>
             </div>
           </button>
         </motion.div>
 
-        {/* Credibility Strip */}
+        {/* Editorial Credits / Metrics Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 border-t border-white/[0.08] pt-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.28 }}
+          className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-white/[0.08]"
         >
           {profile.stats.map((stat) => (
-            <div key={stat.label} className="space-y-1">
-              <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#f5f3ee]">
+            <div key={stat.label}>
+              <p className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#f2f0eb] tabular-nums">
                 {stat.value}
               </p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#989690]">
-                {stat.label}
-              </p>
+              <p className="mt-1 text-xs text-[#8c8a84]">{stat.label}</p>
             </div>
           ))}
         </motion.div>
