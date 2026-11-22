@@ -1,32 +1,86 @@
-# Video Editor Portfolio
+# Ben Hernandez — Video Editor & Filmmaker Portfolio
 
-A cinematic, dark-themed portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion** to showcase both **long-form (16:9)** and **short-form (9:16)** video edits, services, tools, and skills.
+A single-scroll, cinema-inspired portfolio website for **Ben Hernandez (Harold Benedict Hernandez)** built to showcase long-form (16:9) and short-form (9:16) video edits, filmmaking craft, services, editing suite, and client inquiry channels.
 
-## Quick Start
+## Features
+
+- **Cinematic Logo Intro** — Precision-drawn `BH` aperture monogram splash screen with theatrical curtain reveal (click anywhere to skip; respects `prefers-reduced-motion`).
+- **Full-Viewport Landing & Single-Scroll Flow** — Editorial opening title screen with live availability status and stats strip, flowing seamlessly into Selected Work, Services, Suite & Craft, and About & Contact.
+- **Dark Default + Archival Light Mode** — Deep obsidian dark theme by default with a smooth, synchronized crossfade into a warm archival paper light theme, persisted in `localStorage` without flash-of-wrong-theme.
+- **Dual-Format Video Showcase** — Dedicated **16:9 Long-Form** widescreen grid and **9:16 Short-Form** vertical grid with spring-animated format switcher and category filter tabs.
+- **YouTube & Google Drive Support** — Accepts standard YouTube links (`watch?v=`, `youtu.be/`, `shorts/`, raw IDs) and public Google Drive share links, resolving clean embeds and thumbnails automatically.
+- **Keyboard-Friendly Cinema Lightbox** — Adapts automatically to `16:9` or `9:16` aspect ratios with `←` / `→` arrow navigation, `Esc` to close, deliverables breakdown, and direct source link.
+- **Single-File Content Management** — All profile info, videos, services, workflow, tools, and socials live in one strongly typed file (`src/data/portfolio.ts`).
+- **Custom Brand Favicon** — Vector `BH` aperture monogram at `src/app/icon.svg`.
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Next.js 15 (App Router) + React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 + Semantic CSS Custom Properties |
+| Motion | Framer Motion |
+| Icons | Lucide React |
+| Typography | `Instrument Serif`, `Plus Jakarta Sans`, `JetBrains Mono` (`next/font/google`) |
+| Hosting | Vercel |
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── globals.css          # Dark/light semantic theme tokens, film grain, theme crossfade
+│   ├── icon.svg             # BH cinema aperture SVG favicon
+│   ├── layout.tsx           # Root layout, Google Fonts, SEO metadata, no-FOUC theme script
+│   └── page.tsx             # Main single-scroll page & video modal state
+├── components/
+│   ├── IntroSplash.tsx      # Opening BH monogram logo animation
+│   ├── Navbar.tsx           # Floating header with mobile drawer & theme toggle
+│   ├── ThemeToggle.tsx      # Dark/light mode switch with synchronized transition
+│   ├── Hero.tsx             # Full-viewport landing screen & metrics strip
+│   ├── WorkShowcase.tsx     # 16:9 & 9:16 filterable video galleries
+│   ├── VideoModal.tsx       # Adaptive cinema lightbox with keyboard navigation
+│   ├── ServicesSection.tsx  # Hairline-divided service ledger & 4-step workflow
+│   ├── SkillsToolsSection.tsx # Software suite (DaVinci Resolve, CapCut Pro) & core craft
+│   ├── AboutContactSection.tsx # Bio, direct contact links & inquiry form
+│   └── Footer.tsx           # Minimal footer
+├── data/
+│   └── portfolio.ts         # Single source of truth for all site content
+└── lib/
+    └── video.ts             # YouTube & Google Drive URL parser, embeds & thumbnails
+```
+
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the portfolio locally.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## How to Customize Your Portfolio
+To run a production type-check and build locally:
 
-Almost everything lives in a single typed file: **`src/data/portfolio.ts`**.
+```bash
+npx tsc --noEmit && npm run build
+```
 
-1. **Profile & Bio**: Update `PORTFOLIO.profile` with your name, role, availability, stats, email, and booking link.
-2. **Showreel**: Replace `PORTFOLIO.showreel.youtubeUrl` with your YouTube showreel link (public or unlisted).
-3. **Add Your Videos**: Edit `PORTFOLIO.projects`:
-   - Set `format: "long-form"` for 16:9 videos (YouTube, commercials, documentaries).
-   - Set `format: "short-form"` for 9:16 vertical videos (Reels, TikTok, YouTube Shorts).
-   - Paste any YouTube link (`youtube.com/watch?v=...`, `youtu.be/...`, `youtube.com/shorts/...`, or raw video ID) into `youtubeUrl`.
-   - Leave `thumbnail` empty to automatically use the YouTube thumbnail, or pass a custom poster image URL.
-4. **Services, Tools & Skills**: Update `PORTFOLIO.services`, `PORTFOLIO.workflow`, `PORTFOLIO.tools`, and `PORTFOLIO.skills`.
-5. **Live Contact Form**: Create a free access key at [web3forms.com](https://web3forms.com) and paste it into `PORTFOLIO.profile.web3FormsAccessKey`. (Without a key, the form automatically opens the visitor's email client pre-filled with their inquiry.)
+## Managing & Updating Content
 
-## Deploy to Vercel
+Open **`src/data/portfolio.ts`** to update anything on the site:
 
-1. Push this repository to GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Click **Deploy** — Vercel auto-detects Next.js and deploys automatically on every push.
+1. **Profile & Bio**: Edit `PORTFOLIO.profile` (name, availability, stats, bio paragraphs, email).
+2. **Add or Edit Videos**: Update `PORTFOLIO.projects`:
+   - Set `format: "long-form"` for 16:9 videos or `format: "short-form"` for 9:16 vertical videos.
+   - Paste any **YouTube** URL (`watch?v=`, `youtu.be/`, `shorts/`) or **Google Drive** file share URL (`Anyone with the link → Viewer`) into `youtubeUrl`.
+   - Leave `thumbnail` omitted to auto-load thumbnails from YouTube or Google Drive, or provide a custom image URL.
+3. **Services, Workflow, Tools & Socials**: Edit `PORTFOLIO.services`, `PORTFOLIO.workflow`, `PORTFOLIO.tools`, `PORTFOLIO.skills`, and `PORTFOLIO.socials`.
+4. **Live Contact Form**: Optional—get a free access key at [web3forms.com](https://web3forms.com) and add it to `PORTFOLIO.profile.web3FormsAccessKey`. Without a key, the form opens the visitor's email client pre-filled with their inquiry.
+5. **Favicon**: Replace `src/app/icon.svg` (or drop in `icon.png` / `favicon.ico`).
+
+## Deployment (Vercel)
+
+1. Push changes to the `main` branch on GitHub.
+2. Import the repository at [vercel.com/new](https://vercel.com/new) (Next.js is auto-detected).
+3. Click **Deploy**. Every future push to `main` automatically rebuilds and updates the live website.
