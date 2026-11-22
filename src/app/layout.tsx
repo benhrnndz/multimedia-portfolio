@@ -24,12 +24,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://benhrnndz-vid-editor.vercel.app"),
   title: `${PORTFOLIO.profile.name} — ${PORTFOLIO.profile.role}`,
   description: PORTFOLIO.profile.subheadline,
   openGraph: {
     title: `${PORTFOLIO.profile.name} — ${PORTFOLIO.profile.role}`,
     description: PORTFOLIO.profile.subheadline,
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PORTFOLIO.profile.name} — ${PORTFOLIO.profile.role}`,
+    description: PORTFOLIO.profile.subheadline,
   },
 };
 
