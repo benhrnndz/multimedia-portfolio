@@ -24,7 +24,7 @@ export default function HomePage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-bg text-fg">
+      <div className="relative min-h-screen bg-bg text-fg">
         <IntroSplash />
         <Navbar />
         <main>
