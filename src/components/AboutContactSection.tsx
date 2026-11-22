@@ -74,7 +74,7 @@ export function AboutContactSection() {
   };
 
   return (
-    <section id="about" className="relative py-20 sm:py-28 border-t border-white/[0.08]">
+    <section id="about" className="relative py-20 sm:py-28 border-t border-line">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
           {/* Left: Bio & Direct Channels */}
@@ -86,31 +86,31 @@ export function AboutContactSection() {
             className="lg:col-span-5 space-y-8"
           >
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8c8a84] mb-3">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted mb-3">
                 About &amp; Contact
               </p>
-              <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#f2f0eb]">
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-fg">
                 Let&apos;s work on your next{" "}
                 <span className="font-serif italic font-normal">release.</span>
               </h2>
             </div>
 
-            <div className="space-y-4 text-sm text-[#8c8a84] leading-relaxed">
+            <div className="space-y-4 text-sm text-muted leading-relaxed">
               {profile.bio.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </div>
 
             {/* Direct Contact Rows */}
-            <div className="border-t border-white/[0.08] divide-y divide-white/[0.08]">
+            <div className="border-t border-line divide-y divide-line">
               <div className="py-3.5 flex items-center justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8c8a84]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                     Email
                   </p>
                   <a
                     href={`mailto:${profile.email}`}
-                    className="text-sm text-[#f2f0eb] hover:text-[#d9a85b] transition-colors"
+                    className="text-sm text-fg hover:text-accent transition-colors"
                   >
                     {profile.email}
                   </a>
@@ -118,11 +118,11 @@ export function AboutContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.1] px-2.5 py-1.5 font-mono text-[11px] text-[#f2f0eb]/85 hover:border-white/25 active:scale-95 transition-[border-color,transform] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 font-mono text-[11px] text-fg-secondary hover:border-line-strong active:scale-95 transition-[border-color,transform] cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3 h-3 text-[#d9a85b]" />
+                      <Check className="w-3 h-3 text-accent" />
                       Copied
                     </>
                   ) : (
@@ -142,20 +142,20 @@ export function AboutContactSection() {
                   className="group py-3.5 flex items-center justify-between gap-3"
                 >
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8c8a84]">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                       Call
                     </p>
-                    <span className="text-sm text-[#f2f0eb] group-hover:text-[#d9a85b] transition-colors">
+                    <span className="text-sm text-fg group-hover:text-accent transition-colors">
                       Book a 15-minute intro call
                     </span>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#8c8a84] group-hover:text-[#d9a85b] transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-accent transition-colors" />
                 </a>
               )}
 
               {/* Social Links List */}
               <div className="pt-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8c8a84] mb-3">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-3">
                   Elsewhere
                 </p>
                 <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -165,10 +165,10 @@ export function AboutContactSection() {
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-[#f2f0eb]/80 hover:text-[#d9a85b] transition-colors"
+                      className="inline-flex items-center gap-1 text-xs text-fg-secondary hover:text-accent transition-colors"
                     >
                       {social.label}
-                      <ArrowUpRight className="w-3 h-3 text-[#8c8a84]" />
+                      <ArrowUpRight className="w-3 h-3 text-muted" />
                     </a>
                   ))}
                 </div>
@@ -183,24 +183,24 @@ export function AboutContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.45, delay: 0.06, ease: EASE_OUT_EXPO }}
-            className="lg:col-span-7 rounded-xl border border-white/[0.09] bg-[#0e0e11] p-6 sm:p-8"
+            className="lg:col-span-7 rounded-xl border border-line bg-surface p-6 sm:p-8"
           >
             <div className="mb-6">
-              <h3 className="text-lg font-medium text-[#f2f0eb]">
+              <h3 className="text-lg font-medium text-fg">
                 Project or Hiring Inquiry
               </h3>
-              <p className="mt-1 text-xs sm:text-sm text-[#8c8a84]">
+              <p className="mt-1 text-xs sm:text-sm text-muted">
                 Share your format, volume, and timeline. I reply within 24 hours.
               </p>
             </div>
 
             {submitted ? (
-              <div className="rounded-lg border border-white/[0.1] bg-[#101013] p-6 space-y-2.5">
-                <div className="flex items-center gap-2 text-sm font-medium text-[#f2f0eb]">
-                  <CheckCircle2 className="w-4 h-4 text-[#d9a85b]" />
+              <div className="rounded-lg border border-line bg-elevated p-6 space-y-2.5">
+                <div className="flex items-center gap-2 text-sm font-medium text-fg">
+                  <CheckCircle2 className="w-4 h-4 text-accent" />
                   <span>Message ready</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#8c8a84]">
+                <p className="text-xs sm:text-sm text-muted">
                   {profile.web3FormsAccessKey
                     ? "Your inquiry has been sent. I'll get back to you shortly."
                     : "Your email client opened with your inquiry pre-filled."}
@@ -208,7 +208,7 @@ export function AboutContactSection() {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="pt-1 text-xs text-[#d9a85b] hover:underline cursor-pointer"
+                  className="pt-1 text-xs text-accent hover:underline cursor-pointer"
                 >
                   Send another note
                 </button>
@@ -219,7 +219,7 @@ export function AboutContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs text-[#8c8a84] mb-1.5"
+                      className="block text-xs text-muted mb-1.5"
                     >
                       Name
                     </label>
@@ -232,13 +232,13 @@ export function AboutContactSection() {
                         setFormData((prev) => ({ ...prev, name: e.target.value }))
                       }
                       placeholder="Alex Chen"
-                      className="w-full rounded-lg border border-white/[0.1] bg-[#08080a] px-3.5 py-2.5 text-sm text-[#f2f0eb] placeholder:text-white/25 focus:border-[#d9a85b]/70 focus:outline-none transition-colors"
+                      className="w-full rounded-lg border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none transition-colors"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs text-[#8c8a84] mb-1.5"
+                      className="block text-xs text-muted mb-1.5"
                     >
                       Email
                     </label>
@@ -251,7 +251,7 @@ export function AboutContactSection() {
                         setFormData((prev) => ({ ...prev, email: e.target.value }))
                       }
                       placeholder="alex@studio.com"
-                      className="w-full rounded-lg border border-white/[0.1] bg-[#08080a] px-3.5 py-2.5 text-sm text-[#f2f0eb] placeholder:text-white/25 focus:border-[#d9a85b]/70 focus:outline-none transition-colors"
+                      className="w-full rounded-lg border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -259,7 +259,7 @@ export function AboutContactSection() {
                 <div>
                   <label
                     htmlFor="contact-type"
-                    className="block text-xs text-[#8c8a84] mb-1.5"
+                    className="block text-xs text-muted mb-1.5"
                   >
                     Scope
                   </label>
@@ -272,7 +272,7 @@ export function AboutContactSection() {
                         projectType: e.target.value,
                       }))
                     }
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#08080a] px-3.5 py-2.5 text-sm text-[#f2f0eb] focus:border-[#d9a85b]/70 focus:outline-none transition-colors"
+                    className="w-full rounded-lg border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg focus:border-accent focus:outline-none transition-colors"
                   >
                     <option value="Long-Form YouTube / Documentary">
                       Long-Form YouTube / Documentary (16:9)
@@ -295,7 +295,7 @@ export function AboutContactSection() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs text-[#8c8a84] mb-1.5"
+                    className="block text-xs text-muted mb-1.5"
                   >
                     Details
                   </label>
@@ -308,17 +308,17 @@ export function AboutContactSection() {
                       setFormData((prev) => ({ ...prev, message: e.target.value }))
                     }
                     placeholder="Tell me about the footage, references, and target delivery date..."
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#08080a] px-3.5 py-2.5 text-sm text-[#f2f0eb] placeholder:text-white/25 focus:border-[#d9a85b]/70 focus:outline-none transition-colors resize-none"
+                    className="w-full rounded-lg border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none transition-colors resize-none"
                   />
                 </div>
 
-                {errorMsg && <p className="text-xs text-red-400">{errorMsg}</p>}
+                {errorMsg && <p className="text-xs text-red-500">{errorMsg}</p>}
 
                 <div className="pt-1">
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[#f2f0eb] text-[#08080a] px-6 py-2.5 text-xs font-medium hover:bg-white active:scale-[0.97] disabled:opacity-60 transition-[background-color,transform] duration-150 ease-out cursor-pointer"
+                    className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-btn-bg text-btn-fg px-6 py-2.5 text-xs font-medium hover:bg-btn-hover active:scale-[0.97] disabled:opacity-60 transition-[background-color,transform] duration-150 ease-out cursor-pointer"
                   >
                     {submitting ? "Sending..." : "Send inquiry"}
                   </button>
