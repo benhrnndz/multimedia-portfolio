@@ -43,7 +43,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="font-sans antialiased bg-[#070709] text-[#f5f3ee] selection:bg-[#e2b46d]/30">
+      <body className="font-sans antialiased bg-[#08080a] text-[#f2f0eb]">
         <div className="film-grain" aria-hidden="true" />
         {children}
       </body>
