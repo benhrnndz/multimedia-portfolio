@@ -103,6 +103,38 @@ html.light .film-grain {
   opacity: 0.018;
 }
 
+/* Warm single-hue amber landing wash (Hero only, melts cleanly into bg) */
+.hero-landscape-img {
+  opacity: 0.26;
+  filter: saturate(1.05) contrast(1.04) brightness(0.65);
+  transition: opacity 380ms ease-out, filter 380ms ease-out;
+}
+
+.hero-landscape-mask {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 10, 0.55) 0%,
+    rgba(8, 8, 10, 0.38) 42%,
+    rgba(8, 8, 10, 0.92) 86%,
+    var(--bg) 100%
+  );
+}
+
+html.light .hero-landscape-img {
+  opacity: 0.34;
+  filter: saturate(0.95) brightness(1.08) contrast(0.94);
+}
+
+html.light .hero-landscape-mask {
+  background: linear-gradient(
+    180deg,
+    rgba(246, 244, 239, 0.45) 0%,
+    rgba(246, 244, 239, 0.32) 42%,
+    rgba(246, 244, 239, 0.92) 86%,
+    var(--bg) 100%
+  );
+}
+
 /* Refined scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
