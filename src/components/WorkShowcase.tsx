@@ -2,15 +2,23 @@
 
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Film, Smartphone, Sparkles } from "lucide-react";
+import { Play } from "lucide-react";
 import { PORTFOLIO, type VideoProject } from "@/data/portfolio";
 import { getVideoThumbnail, type VideoFormat } from "@/lib/video";
 
 interface WorkShowcaseProps {
-  onSelectProject: (project: VideoProject) => void;
+  onSelectProject: (project: VideoProject, list: VideoProject[]) => void;
 }
 
 type FormatTab = "all" | VideoFormat;
+
+const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
+
+const FORMAT_TABS: { id: FormatTab; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "long-form", label: "Long-Form (16:9)" },
+  { id: "short-form", label: "Short-Form (9:16)" },
+];
 
 export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
   const [formatTab, setFormatTab] = useState<FormatTab>("all");
@@ -53,56 +61,61 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
       : shortFormProjects.filter((p) => p.category === activeCategory);
   }, [formatTab, activeCategory, shortFormProjects]);
 
+  const activeList = useMemo(
+    () => [...filteredLongForm, ...filteredShortForm],
+    [filteredLongForm, filteredShortForm]
+  );
+
   return (
-    <section id="work" className="relative py-24 sm:py-32 border-t border-white/[0.06]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#e2b46d] mb-3">
+    <section id="work" className="relative py-20 sm:py-28 border-t border-white/[0.08]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Header & Segmented Format Control */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8c8a84] mb-3">
               Selected Work
             </p>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] text-[#f5f3ee]">
-              Built for{" "}
-              <span className="font-serif italic font-normal text-[#e2b46d]">
-                widescreen
-              </span>{" "}
-              and vertical screens.
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#f2f0eb]">
+              Widescreen &amp; vertical{" "}
+              <span className="font-serif italic font-normal">cuts.</span>
             </h2>
           </div>
 
-          {/* Format Switcher */}
-          <div className="inline-flex p-1 rounded-full border border-white/10 bg-[#0e0e12] self-start lg:self-auto">
-            {(
-              [
-                { id: "all", label: "All Formats", icon: Sparkles },
-                { id: "long-form", label: "Long-Form (16:9)", icon: Film },
-                { id: "short-form", label: "Short-Form (9:16)", icon: Smartphone },
-              ] as const
-            ).map((tab) => {
-              const Icon = tab.icon;
+          {/* Tactile Segmented Control with shared layoutId pill */}
+          <div
+            role="tablist"
+            aria-label="Filter by video format"
+            className="inline-flex p-1 rounded-full bg-[#101013] border border-white/[0.08] self-start md:self-auto"
+          >
+            {FORMAT_TABS.map((tab) => {
               const isActive = formatTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  role="tab"
+                  aria-selected={isActive}
                   type="button"
                   onClick={() => handleFormatChange(tab.id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "bg-[#e2b46d] text-[#070709] font-semibold"
-                      : "text-[#989690] hover:text-[#f5f3ee]"
+                  className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-200 cursor-pointer ${
+                    isActive ? "text-[#08080a]" : "text-[#8c8a84] hover:text-[#f2f0eb]"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{tab.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="format-active-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-[#f2f0eb]"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 mb-12">
+        {/* Minimal Category Tabs */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-white/[0.08] pb-3 mb-12">
           {availableCategories.map((cat) => {
             const isSelected = activeCategory === cat;
             return (
@@ -110,51 +123,50 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all cursor-pointer border ${
-                  isSelected
-                    ? "border-[#e2b46d]/60 bg-[#e2b46d]/15 text-[#e2b46d]"
-                    : "border-white/[0.08] bg-white/[0.02] text-[#989690] hover:border-white/20 hover:text-[#f5f3ee]"
+                className={`relative pb-3 -mb-3 text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                  isSelected ? "text-[#f2f0eb]" : "text-[#8c8a84] hover:text-[#f2f0eb]/80"
                 }`}
               >
                 {cat}
+                {isSelected && (
+                  <motion.span
+                    layoutId="category-underline"
+                    transition={{ type: "spring", stiffness: 450, damping: 36 }}
+                    className="absolute bottom-0 inset-x-0 h-[1.5px] bg-[#d9a85b]"
+                  />
+                )}
               </button>
             );
           })}
         </div>
 
-        {/* LONG-FORM (16:9) GRID */}
+        {/* LONG-FORM (16:9) */}
         <AnimatePresence mode="popLayout">
           {filteredLongForm.length > 0 && (
             <motion.div
-              key="long-form-block"
-              initial={{ opacity: 0, y: 16 }}
+              key="long-form-section"
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.4 }}
-              className="mb-20"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
+              className={filteredShortForm.length > 0 ? "mb-20" : ""}
             >
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#f5f3ee]">
-                    Long-Form Edits
-                  </span>
-                  <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-white/10 text-[#989690]">
-                    16:9 Widescreen
-                  </span>
-                </div>
-                <span className="font-mono text-xs text-[#989690]">
-                  {filteredLongForm.length}{" "}
-                  {filteredLongForm.length === 1 ? "Project" : "Projects"}
+              <div className="flex items-baseline justify-between mb-6">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8c8a84]">
+                  Long-Form · 16:9
+                </h3>
+                <span className="font-mono text-[11px] text-[#8c8a84] tabular-nums">
+                  {String(filteredLongForm.length).padStart(2, "0")}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
                 {filteredLongForm.map((project, idx) => (
-                  <LongFormCard
+                  <LongFormItem
                     key={project.id}
                     project={project}
                     index={idx}
-                    onSelect={() => onSelectProject(project)}
+                    onSelect={() => onSelectProject(project, activeList)}
                   />
                 ))}
               </div>
@@ -162,38 +174,32 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
           )}
         </AnimatePresence>
 
-        {/* SHORT-FORM (9:16) GRID */}
+        {/* SHORT-FORM (9:16) */}
         <AnimatePresence mode="popLayout">
           {filteredShortForm.length > 0 && (
             <motion.div
-              key="short-form-block"
-              initial={{ opacity: 0, y: 16 }}
+              key="short-form-section"
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.4 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
             >
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#f5f3ee]">
-                    Short-Form Reels
-                  </span>
-                  <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-white/10 text-[#989690]">
-                    9:16 Vertical
-                  </span>
-                </div>
-                <span className="font-mono text-xs text-[#989690]">
-                  {filteredShortForm.length}{" "}
-                  {filteredShortForm.length === 1 ? "Reel" : "Reels"}
+              <div className="flex items-baseline justify-between mb-6">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8c8a84]">
+                  Short-Form · 9:16 Vertical
+                </h3>
+                <span className="font-mono text-[11px] text-[#8c8a84] tabular-nums">
+                  {String(filteredShortForm.length).padStart(2, "0")}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {filteredShortForm.map((project, idx) => (
-                  <ShortFormCard
+                  <ShortFormItem
                     key={project.id}
                     project={project}
                     index={idx}
-                    onSelect={() => onSelectProject(project)}
+                    onSelect={() => onSelectProject(project, activeList)}
                   />
                 ))}
               </div>
@@ -205,7 +211,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
   );
 }
 
-function LongFormCard({
+function LongFormItem({
   project,
   index,
   onSelect,
@@ -219,134 +225,113 @@ function LongFormCard({
   return (
     <motion.button
       type="button"
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: index * 0.06 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.4, delay: index * 0.04, ease: EASE_OUT_EXPO }}
       onClick={onSelect}
-      className="group text-left rounded-2xl border border-white/[0.08] bg-[#0e0e12] overflow-hidden hover:border-[#e2b46d]/40 transition-all duration-500 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#e2b46d]/50"
+      className="group text-left cursor-pointer focus-visible:outline-none active:scale-[0.99] transition-transform duration-150"
     >
-      {/* 16:9 Poster */}
-      <div className="relative aspect-video overflow-hidden bg-[#14141a]">
+      {/* Unobstructed 16:9 Film Frame */}
+      <div className="relative aspect-video rounded-lg overflow-hidden bg-[#101013] border border-white/[0.08] group-hover:border-white/20 transition-colors duration-200">
         <img
           src={thumb}
           alt={project.title}
-          className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+          className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.025] transition-[opacity,transform] duration-400 ease-out"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/90 via-[#070709]/20 to-transparent" />
 
-        {/* Top badges */}
-        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 rounded-full bg-[#070709]/75 backdrop-blur-md border border-white/10 text-[#f5f3ee]">
-            {project.category}
-          </span>
-          <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#070709]/75 backdrop-blur-md border border-white/10 text-white/80">
-            {project.duration}
-          </span>
-        </div>
-
-        {/* Center Play */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-14 h-14 rounded-full border border-white/30 bg-[#070709]/60 backdrop-blur-md flex items-center justify-center text-[#f5f3ee] group-hover:bg-[#e2b46d] group-hover:border-[#e2b46d] group-hover:text-[#070709] group-hover:scale-110 transition-all duration-300">
-            <Play className="w-5 h-5 fill-current ml-0.5" />
+        {/* Quiet Play Trigger on Hover */}
+        <div className="absolute inset-0 bg-[#08080a]/20 group-hover:bg-[#08080a]/10 transition-colors duration-200 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-[#08080a]/70 backdrop-blur-md border border-white/20 flex items-center justify-center text-[#f2f0eb] opacity-90 group-hover:opacity-100 group-hover:scale-105 group-hover:bg-[#f2f0eb] group-hover:text-[#08080a] group-hover:border-transparent transition-[transform,background-color,color,opacity] duration-200 ease-out">
+            <Play className="w-4 h-4 fill-current ml-0.5" />
           </div>
         </div>
 
-        {/* Metric pill */}
-        {project.metric && (
-          <div className="absolute bottom-3.5 left-3.5">
-            <span className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#e2b46d]/15 border border-[#e2b46d]/35 text-[#e2b46d] backdrop-blur-md">
-              {project.metric}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Card Body */}
-      <div className="p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-2 text-xs text-[#989690] mb-1.5">
-          <span>{project.client}</span>
-          <span className="font-mono">{project.year}</span>
-        </div>
-        <h3 className="text-lg sm:text-xl font-semibold text-[#f5f3ee] group-hover:text-[#e2b46d] transition-colors">
-          {project.title}
-        </h3>
-        <p className="mt-2 text-sm text-[#989690] line-clamp-2 leading-relaxed">
-          {project.description}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.tools.map((tool) => (
-            <span
-              key={tool}
-              className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.04] text-[#989690] border border-white/[0.06]"
-            >
-              {tool}
-            </span>
-          ))}
-        </div>
-      </div>
-    </motion.button>
-  );
-}
-
-function ShortFormCard({
-  project,
-  index,
-  onSelect,
-}: {
-  project: VideoProject;
-  index: number;
-  onSelect: () => void;
-}) {
-  const thumb = getVideoThumbnail(project.youtubeUrl, project.thumbnail);
-
-  return (
-    <motion.button
-      type="button"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: index * 0.06 }}
-      onClick={onSelect}
-      className="group relative aspect-[9/16] rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0e0e12] text-left hover:border-[#e2b46d]/50 transition-all duration-500 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#e2b46d]/50"
-    >
-      <img
-        src={thumb}
-        alt={project.title}
-        className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-      />
-
-      {/* Gradient Scrim */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/30 to-[#070709]/40" />
-
-      {/* Top Bar */}
-      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-[#070709]/75 backdrop-blur-md border border-white/10 text-[#f5f3ee]">
-          {project.platform || project.category}
-        </span>
-        <span className="font-mono text-[10px] px-2 py-1 rounded-full bg-[#070709]/75 backdrop-blur-md text-white/80">
+        {/* Single Quiet Duration Tag */}
+        <span className="absolute bottom-3 right-3 font-mono text-[11px] tabular-nums px-2 py-0.5 rounded bg-[#08080a]/75 backdrop-blur-sm text-[#f2f0eb]/90">
           {project.duration}
         </span>
       </div>
 
-      {/* Center Play */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-12 h-12 rounded-full border border-white/30 bg-[#070709]/60 backdrop-blur-md flex items-center justify-center text-[#f5f3ee] group-hover:bg-[#e2b46d] group-hover:border-[#e2b46d] group-hover:text-[#070709] group-hover:scale-110 transition-all duration-300">
-          <Play className="w-4 h-4 fill-current ml-0.5" />
+      {/* Clean Editorial Caption Below Frame */}
+      <div className="mt-3.5 flex items-baseline justify-between gap-4">
+        <h4 className="text-base sm:text-[17px] font-medium text-[#f2f0eb] group-hover:text-white transition-colors">
+          {project.title}
+        </h4>
+        <span className="font-mono text-[11px] text-[#8c8a84] tabular-nums shrink-0">
+          {project.year}
+        </span>
+      </div>
+
+      <p className="mt-1 text-xs text-[#8c8a84]">
+        <span>{project.client}</span>
+        <span className="mx-1.5 text-white/20">·</span>
+        <span>{project.category}</span>
+        {project.metric && (
+          <>
+            <span className="mx-1.5 text-white/20">·</span>
+            <span className="text-[#f2f0eb]/75">{project.metric}</span>
+          </>
+        )}
+      </p>
+    </motion.button>
+  );
+}
+
+function ShortFormItem({
+  project,
+  index,
+  onSelect,
+}: {
+  project: VideoProject;
+  index: number;
+  onSelect: () => void;
+}) {
+  const thumb = getVideoThumbnail(project.youtubeUrl, project.thumbnail);
+
+  return (
+    <motion.button
+      type="button"
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.4, delay: index * 0.04, ease: EASE_OUT_EXPO }}
+      onClick={onSelect}
+      className="group text-left cursor-pointer focus-visible:outline-none active:scale-[0.985] transition-transform duration-150"
+    >
+      <div className="relative aspect-[9/16] rounded-lg overflow-hidden bg-[#101013] border border-white/[0.08] group-hover:border-white/20 transition-colors duration-200">
+        <img
+          src={thumb}
+          alt={project.title}
+          className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-[1.025] transition-[opacity,transform] duration-400 ease-out"
+        />
+
+        {/* Subtle bottom scrim only for legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08080a]/90 via-transparent to-transparent" />
+
+        {/* Center Play */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-11 h-11 rounded-full bg-[#08080a]/65 backdrop-blur-md border border-white/20 flex items-center justify-center text-[#f2f0eb] group-hover:scale-105 group-hover:bg-[#f2f0eb] group-hover:text-[#08080a] group-hover:border-transparent transition-[transform,background-color,color] duration-200 ease-out">
+            <Play className="w-4 h-4 fill-current ml-0.5" />
+          </div>
+        </div>
+
+        {/* Quiet Bottom Overlay */}
+        <div className="absolute bottom-3 inset-x-3.5 flex items-center justify-between gap-2 font-mono text-[10px] text-[#f2f0eb]/80 tabular-nums">
+          <span>{project.platform || project.category}</span>
+          <span>{project.duration}</span>
         </div>
       </div>
 
-      {/* Bottom Info */}
-      <div className="absolute bottom-0 inset-x-0 p-4">
-        {project.metric && (
-          <span className="inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-[#e2b46d]/20 border border-[#e2b46d]/40 text-[#e2b46d] mb-2">
-            {project.metric}
-          </span>
-        )}
-        <h3 className="text-sm sm:text-base font-semibold text-[#f5f3ee] leading-snug group-hover:text-[#e2b46d] transition-colors line-clamp-2">
+      {/* Caption below vertical frame */}
+      <div className="mt-3">
+        <h4 className="text-sm font-medium text-[#f2f0eb] leading-snug line-clamp-1 group-hover:text-white transition-colors">
           {project.title}
-        </h3>
-        <p className="mt-1 text-xs text-[#989690] truncate">{project.client}</p>
+        </h4>
+        <p className="mt-0.5 text-xs text-[#8c8a84] truncate">
+          {project.client}
+          {project.metric ? ` · ${project.metric}` : ""}
+        </p>
       </div>
     </motion.button>
   );
