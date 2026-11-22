@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
+import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
@@ -34,15 +35,18 @@ export function Navbar() {
         {/* Brand */}
         <a
           href="#"
-          className="group flex items-baseline gap-2.5 focus-visible:outline-none shrink-0"
+          className="group flex items-center gap-2.5 focus-visible:outline-none shrink-0"
           aria-label={PORTFOLIO.profile.name}
         >
-          <span className="text-sm font-medium tracking-[-0.01em] text-fg transition-colors">
-            {PORTFOLIO.profile.name}
-          </span>
-          <span className="hidden sm:inline font-mono text-[11px] text-muted">
-            / {PORTFOLIO.profile.role}
-          </span>
+          <BrandLogo className="w-7 h-7 text-fg transition-transform duration-200 group-hover:scale-105" />
+          <div className="flex items-baseline gap-2">
+            <span className="text-sm font-medium tracking-[-0.01em] text-fg transition-colors">
+              {PORTFOLIO.profile.name}
+            </span>
+            <span className="hidden sm:inline font-mono text-[11px] text-muted">
+              / {PORTFOLIO.profile.role}
+            </span>
+          </div>
         </a>
 
         {/* Desktop Nav */}
