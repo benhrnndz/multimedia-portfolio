@@ -445,5 +445,10 @@ export const PORTFOLIO = {
       href: "https://www.tiktok.com/@ben_hrnndz",
       handle: "@ben_hrnndz",
     },
+    {
+      label: "Messenger",
+      href: "https://www.facebook.com/benhrnndz",
+      handle: "benhrnndz",
+    },
   ] as SocialLink[],
 };
