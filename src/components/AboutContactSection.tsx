@@ -231,7 +231,7 @@ export function AboutContactSection() {
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, name: e.target.value }))
                       }
-                      placeholder="Alex Chen"
+                      placeholder="Steve Rogers"
                       className="w-full rounded-lg border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none transition-colors"
                     />
                   </div>
@@ -250,7 +250,7 @@ export function AboutContactSection() {
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, email: e.target.value }))
                       }
-                      placeholder="alex@studio.com"
+                      placeholder="steverogers@gmail.com"
                       className="w-full rounded-lg border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none transition-colors"
                     />
                   </div>
