@@ -289,6 +289,9 @@ export function AboutContactSection() {
                     <option value="Freelance / Per-Project Editing">
                       Freelance / Per-Project Editing
                     </option>
+                    <option value="Just Chatting / General Inquiry">
+                      Just Chatting / General Inquiry
+                    </option>
                   </select>
                 </div>
 
