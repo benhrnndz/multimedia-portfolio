@@ -202,6 +202,32 @@ export const PORTFOLIO = {
         "Clean product walkthrough combining screen recordings, smooth zoom-ins, and focused visual highlights to guide viewers through the dashboard.",
       deliverables: ["Product Walkthrough Edit", "Zoom & UI Highlights", "Clean Vocal Mix"],
     },
+    {
+      id: "lf-grand-zumba-event",
+      title: "Grand Zumba — Event Feature",
+      client: "Event Coverage",
+      format: "long-form",
+      category: "Event",
+      youtubeUrl: "https://www.youtube.com/watch?v=bysn0eFfy5I&t=82s",
+      role: "Videographer & Editor",
+      tools: ["DaVinci Resolve"],
+      description:
+        "High-energy event feature shot and edited by Ben Hernandez—capturing the atmosphere, movement, and crowd energy of the Grand Zumba community event.",
+      deliverables: ["On-Site Filming", "Event Highlight Edit", "Music Sync & Color"],
+    },
+    {
+      id: "lf-chess-storytelling",
+      title: "CHESS: History, Rules, and Cultural Significance",
+      client: "Storytelling & Game Mechanics",
+      format: "long-form",
+      category: "YouTube",
+      youtubeUrl: "https://www.youtube.com/watch?v=DGeSuDmVZP8&t=15s",
+      role: "Editor & Actor",
+      tools: ["DaVinci Resolve"],
+      description:
+        "Storytelling-driven video exploring the history, game mechanics, and cultural significance of chess—edited for engaging pacing and visual clarity, with Ben also acting on screen.",
+      deliverables: ["Narrative Edit", "On-Screen Acting", "Visual Explainers & Pacing"],
+    },
 
     // --- SHORT-FORM (9:16) ---
     {
