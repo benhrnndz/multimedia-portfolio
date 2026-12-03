@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   title: `${PORTFOLIO.profile.name} — ${PORTFOLIO.profile.role}`,
   description: PORTFOLIO.profile.subheadline,
   openGraph: {
+    url: "https://benhrnndz-vid-editor.vercel.app",
     title: `${PORTFOLIO.profile.name} — ${PORTFOLIO.profile.role}`,
     description: PORTFOLIO.profile.subheadline,
     type: "website",
