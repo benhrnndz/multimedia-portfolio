@@ -67,7 +67,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
   );
 
   return (
-    <section id="work" className="relative py-20 sm:py-28 border-t border-line">
+    <section id="work" className="relative scroll-mt-20 py-20 sm:py-28 border-t border-line">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Header & Segmented Format Control */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
@@ -237,6 +237,8 @@ function LongFormItem({
         <img
           src={thumb}
           alt={project.title}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.025] transition-[opacity,transform] duration-400 ease-out"
         />
@@ -310,6 +312,8 @@ function ShortFormItem({
         <img
           src={thumb}
           alt={project.title}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.025] transition-[opacity,transform] duration-400 ease-out"
         />
