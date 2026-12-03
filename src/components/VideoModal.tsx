@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import type { VideoProject } from "@/data/portfolio";
@@ -26,17 +26,17 @@ export function VideoModal({
     : -1;
   const hasMultiple = currentIndex !== -1 && playlist.length > 1;
 
-  const goPrev = () => {
+  const goPrev = useCallback(() => {
     if (!hasMultiple) return;
     const prevIdx = (currentIndex - 1 + playlist.length) % playlist.length;
     onNavigate(playlist[prevIdx]);
-  };
+  }, [hasMultiple, currentIndex, playlist, onNavigate]);
 
-  const goNext = () => {
+  const goNext = useCallback(() => {
     if (!hasMultiple) return;
     const nextIdx = (currentIndex + 1) % playlist.length;
     onNavigate(playlist[nextIdx]);
-  };
+  }, [hasMultiple, currentIndex, playlist, onNavigate]);
 
   useEffect(() => {
     if (!project) return;
@@ -51,7 +51,7 @@ export function VideoModal({
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
-  });
+  }, [project, onClose, goPrev, goNext]);
 
   const embedUrl = project ? getVideoEmbedUrl(project.youtubeUrl, true) : null;
   const sourceLabel = project ? getVideoSourceLabel(project.youtubeUrl) : "YouTube";
