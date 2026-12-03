@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, ChevronDown, ChevronUp } from "lucide-react";
 import { PORTFOLIO, type VideoProject } from "@/data/portfolio";
 import { getVideoThumbnail, type VideoFormat } from "@/lib/video";
 
@@ -13,6 +13,7 @@ interface WorkShowcaseProps {
 type FormatTab = "all" | VideoFormat;
 
 const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
+const INITIAL_LONG_FORM_ALL_COUNT = 6;
 
 const FORMAT_TABS: { id: FormatTab; label: string }[] = [
   { id: "all", label: "All" },
@@ -23,6 +24,7 @@ const FORMAT_TABS: { id: FormatTab; label: string }[] = [
 export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
   const [formatTab, setFormatTab] = useState<FormatTab>("all");
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [showAllLongForm, setShowAllLongForm] = useState(false);
 
   const longFormProjects = useMemo(
     () => PORTFOLIO.projects.filter((p) => p.format === "long-form"),
@@ -53,6 +55,20 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
       ? longFormProjects
       : longFormProjects.filter((p) => p.category === activeCategory);
   }, [formatTab, activeCategory, longFormProjects]);
+
+  const shouldCollapseLongForm =
+    formatTab === "all" &&
+    activeCategory === "All" &&
+    !showAllLongForm &&
+    filteredLongForm.length > INITIAL_LONG_FORM_ALL_COUNT;
+
+  const visibleLongForm = useMemo(
+    () =>
+      shouldCollapseLongForm
+        ? filteredLongForm.slice(0, INITIAL_LONG_FORM_ALL_COUNT)
+        : filteredLongForm,
+    [shouldCollapseLongForm, filteredLongForm]
+  );
 
   const filteredShortForm = useMemo(() => {
     if (formatTab === "long-form") return [];
@@ -142,7 +158,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
 
         {/* LONG-FORM (16:9) */}
         <AnimatePresence mode="popLayout">
-          {filteredLongForm.length > 0 && (
+          {visibleLongForm.length > 0 && (
             <motion.div
               key="long-form-section"
               initial={{ opacity: 0, y: 10 }}
@@ -161,7 +177,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-                {filteredLongForm.map((project, idx) => (
+                {visibleLongForm.map((project, idx) => (
                   <LongFormItem
                     key={project.id}
                     project={project}
@@ -170,6 +186,33 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                   />
                 ))}
               </div>
+
+              {/* Clean Expand / Collapse toggle in All mode */}
+              {formatTab === "all" &&
+                activeCategory === "All" &&
+                filteredLongForm.length > INITIAL_LONG_FORM_ALL_COUNT && (
+                  <div className="mt-10 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setShowAllLongForm((prev) => !prev)}
+                      className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-xs font-medium text-fg-secondary hover:text-fg hover:bg-wash active:scale-[0.97] transition-[color,background-color,transform] duration-150 cursor-pointer"
+                    >
+                      {showAllLongForm ? (
+                        <>
+                          <span>Show fewer long-form edits</span>
+                          <ChevronUp className="w-3.5 h-3.5 text-muted" />
+                        </>
+                      ) : (
+                        <>
+                          <span>
+                            Show all {filteredLongForm.length} long-form edits
+                          </span>
+                          <ChevronDown className="w-3.5 h-3.5 text-muted" />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
             </motion.div>
           )}
         </AnimatePresence>
@@ -221,6 +264,8 @@ function LongFormItem({
   onSelect: () => void;
 }) {
   const thumb = getVideoThumbnail(project.youtubeUrl, project.thumbnail);
+  const showDistinctRole =
+    project.role && project.role.toLowerCase() !== "video editor";
 
   return (
     <motion.button
@@ -228,7 +273,7 @@ function LongFormItem({
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, delay: index * 0.04, ease: EASE_OUT_EXPO }}
+      transition={{ duration: 0.4, delay: Math.min(index, 5) * 0.04, ease: EASE_OUT_EXPO }}
       onClick={onSelect}
       className="group text-left cursor-pointer focus-visible:outline-none active:scale-[0.99] transition-transform duration-150"
     >
@@ -274,6 +319,12 @@ function LongFormItem({
           <>
             <span className="mx-1.5 opacity-40">·</span>
             <span>{project.category}</span>
+          </>
+        )}
+        {showDistinctRole && (
+          <>
+            <span className="mx-1.5 opacity-40">·</span>
+            <span className="text-fg-secondary">{project.role}</span>
           </>
         )}
         {project.metric && (
