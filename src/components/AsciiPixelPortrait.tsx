@@ -3,10 +3,21 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 
 const ASCII_RAMP = " .,:;-=+*#%@";
+const GRID_COLS = 52;
+
+interface SampledGrid {
+  cols: number;
+  rows: number;
+  width: number;
+  height: number;
+  luminance: Float32Array;
+}
 
 export function AsciiPixelPortrait() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const gridRef = useRef<SampledGrid | null>(null);
+  const rafRef = useRef<number | null>(null);
   const mouseRef = useRef<{ x: number; y: number; active: boolean }>({
     x: -999,
     y: -999,
@@ -41,33 +52,18 @@ export function AsciiPixelPortrait() {
     };
   }, []);
 
-  const draw = useCallback(() => {
+  // Sample image luminance only on load or resize (zero allocation during hover)
+  const sampleGrid = useCallback(() => {
     const canvas = canvasRef.current;
     const img = imgRef.current;
     if (!canvas || !img) return;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
 
-    if (
-      canvas.width !== Math.round(width * dpr) ||
-      canvas.height !== Math.round(height * dpr)
-    ) {
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-    }
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const cols = 52;
+    const cols = GRID_COLS;
     const rows = Math.round((cols * height) / width);
-    const cellW = width / cols;
-    const cellH = height / rows;
 
     const offscreen = document.createElement("canvas");
     offscreen.width = cols;
@@ -92,6 +88,40 @@ export function AsciiPixelPortrait() {
 
     offCtx.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
     const { data } = offCtx.getImageData(0, 0, cols, rows);
+    const luminance = new Float32Array(cols * rows);
+
+    for (let i = 0; i < cols * rows; i++) {
+      const idx = i * 4;
+      const rawLum =
+        (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+      luminance[i] = Math.min(1, Math.max(0, (rawLum - 0.06) * 1.18));
+    }
+
+    gridRef.current = { cols, rows, width, height, luminance };
+  }, []);
+
+  const renderFrame = useCallback(() => {
+    const canvas = canvasRef.current;
+    const grid = gridRef.current;
+    if (!canvas || !grid) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const { cols, rows, width, height, luminance } = grid;
+
+    const targetW = Math.round(width * dpr);
+    const targetH = Math.round(height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cellW = width / cols;
+    const cellH = height / rows;
 
     ctx.fillStyle = isLight ? "#eeebe4" : "#0b0b0e";
     ctx.fillRect(0, 0, width, height);
@@ -106,14 +136,7 @@ export function AsciiPixelPortrait() {
 
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
-        const idx = (y * cols + x) * 4;
-        const r = data[idx];
-        const g = data[idx + 1];
-        const b = data[idx + 2];
-
-        const rawLum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        const lum = Math.min(1, Math.max(0, (rawLum - 0.06) * 1.18));
-
+        const lum = luminance[y * cols + x];
         if (lum < 0.05) continue;
 
         const px = x * cellW;
@@ -145,7 +168,12 @@ export function AsciiPixelPortrait() {
             ? `rgba(217, 168, 91, ${pxAlpha})`
             : `rgba(242, 240, 235, ${pxAlpha})`;
         }
-        ctx.fillRect(px + 0.55, py + 0.55, Math.max(1, cellW - 1.1), Math.max(1, cellH - 1.1));
+        ctx.fillRect(
+          px + 0.55,
+          py + 0.55,
+          Math.max(1, cellW - 1.1),
+          Math.max(1, cellH - 1.1)
+        );
 
         // ASCII character layer
         const charIndex = Math.min(
@@ -170,13 +198,31 @@ export function AsciiPixelPortrait() {
     }
   }, [isLight]);
 
+  const scheduleRender = useCallback(() => {
+    if (rafRef.current !== null) return;
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      renderFrame();
+    });
+  }, [renderFrame]);
+
   useEffect(() => {
     if (!loaded) return;
-    draw();
-    const onResize = () => draw();
+    sampleGrid();
+    renderFrame();
+
+    const onResize = () => {
+      sampleGrid();
+      scheduleRender();
+    };
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [loaded, draw]);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, [loaded, sampleGrid, renderFrame, scheduleRender]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -185,17 +231,23 @@ export function AsciiPixelPortrait() {
       y: e.clientY - rect.top,
       active: true,
     };
-    draw();
+    scheduleRender();
   };
 
   const handleMouseLeave = () => {
     mouseRef.current.active = false;
-    draw();
+    scheduleRender();
   };
 
   return (
     <div className="w-full max-w-[340px] lg:max-w-[360px] mx-auto lg:ml-auto lg:mr-0">
       <div className="relative aspect-[4/5] rounded-lg overflow-hidden border border-line bg-surface shadow-sm">
+        {!loaded && (
+          <div
+            className="absolute inset-0 animate-pulse bg-surface"
+            aria-hidden="true"
+          />
+        )}
         <canvas
           ref={canvasRef}
           onMouseMove={handleMouseMove}
