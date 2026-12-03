@@ -6,7 +6,25 @@ import { PORTFOLIO } from "@/data/portfolio";
 
 const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
 
-export function ServicesSection() {
+const SERVICE_SCOPE_MAP: Record<string, string> = {
+  "long-form-youtube": "Long-Form YouTube / Real Estate / VSL (16:9)",
+  "short-form-series": "Short-Form Series (Shorts / Reels / TikTok — 9:16)",
+  "narrative-short-films": "Short Film / Narrative / Production",
+  "part-time-retainers": "Part-Time Video Editor Role",
+};
+
+interface ServicesSectionProps {
+  onSelectScope: (scope: string) => void;
+}
+
+export function ServicesSection({ onSelectScope }: ServicesSectionProps) {
+  const handleInquire = (serviceId: string) => {
+    const scope = SERVICE_SCOPE_MAP[serviceId];
+    if (scope) {
+      onSelectScope(scope);
+    }
+  };
+
   return (
     <section id="services" className="relative scroll-mt-20 py-20 sm:py-28 border-t border-line">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
@@ -23,7 +41,7 @@ export function ServicesSection() {
           </div>
           <p className="lg:col-span-5 text-sm text-muted leading-relaxed">
             Available for per-project bookings, monthly creator retainers, and
-            full-time post-production teams.
+            part-time post-production teams.
           </p>
         </div>
 
@@ -75,6 +93,7 @@ export function ServicesSection() {
                 </span>
                 <a
                   href="#contact"
+                  onClick={() => handleInquire(service.id)}
                   className="inline-flex items-center gap-1 text-xs font-medium text-fg hover:text-accent transition-colors shrink-0"
                 >
                   Inquire
