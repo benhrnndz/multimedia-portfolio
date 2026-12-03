@@ -1,13 +1,17 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Copy, Check, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 
 const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
 
-export function AboutContactSection() {
+interface AboutContactSectionProps {
+  selectedScope?: string;
+}
+
+export function AboutContactSection({ selectedScope }: AboutContactSectionProps) {
   const { profile, socials } = PORTFOLIO;
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -21,6 +25,12 @@ export function AboutContactSection() {
     message: "",
     botcheck: false,
   });
+
+  useEffect(() => {
+    if (!selectedScope) return;
+    setSubmitted(false);
+    setFormData((prev) => ({ ...prev, projectType: selectedScope }));
+  }, [selectedScope]);
 
   const handleCopyEmail = async () => {
     try {
