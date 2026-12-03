@@ -8,23 +8,52 @@ import { BrandLogo } from "@/components/BrandLogo";
 const CINEMA_EASE = [0.76, 0, 0.24, 1] as const;
 const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
 
+const SESSION_KEY = "bh_intro_seen";
+
 export function IntroSplash() {
   const [visible, setVisible] = useState(true);
 
+  const dismiss = () => {
+    setVisible(false);
+    try {
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  };
+
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    let alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem(SESSION_KEY) === "1";
+    } catch {
+      alreadySeen = false;
+    }
+
+    if (prefersReduced || alreadySeen) {
       setVisible(false);
       return;
     }
 
     document.body.style.overflow = "hidden";
 
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
+        dismiss();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
     const timer = window.setTimeout(() => {
-      setVisible(false);
+      dismiss();
     }, 1950);
 
     return () => {
       window.clearTimeout(timer);
+      window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
   }, []);
@@ -43,7 +72,7 @@ export function IntroSplash() {
           initial={{ y: 0 }}
           exit={{ y: "-100%" }}
           transition={{ duration: 0.78, ease: CINEMA_EASE }}
-          onClick={() => setVisible(false)}
+          onClick={dismiss}
           className="fixed inset-0 z-[100] bg-[#160c05] text-[#f8f3ea] flex flex-col items-center justify-center select-none cursor-pointer overflow-hidden"
           aria-label="Opening title sequence"
         >
