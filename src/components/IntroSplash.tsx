@@ -10,7 +10,11 @@ const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
 
 const SESSION_KEY = "bh_intro_seen";
 
-export function IntroSplash() {
+interface IntroSplashProps {
+  replayKey?: number;
+}
+
+export function IntroSplash({ replayKey = 0 }: IntroSplashProps) {
   const [visible, setVisible] = useState(true);
 
   const dismiss = () => {
@@ -26,6 +30,8 @@ export function IntroSplash() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isManualReplay = replayKey > 0;
+
     let alreadySeen = false;
     try {
       alreadySeen = sessionStorage.getItem(SESSION_KEY) === "1";
@@ -33,11 +39,12 @@ export function IntroSplash() {
       alreadySeen = false;
     }
 
-    if (prefersReduced || alreadySeen) {
+    if (prefersReduced || (!isManualReplay && alreadySeen)) {
       setVisible(false);
       return;
     }
 
+    setVisible(true);
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -56,7 +63,7 @@ export function IntroSplash() {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [replayKey]);
 
   useEffect(() => {
     if (!visible) {
