@@ -7,7 +7,7 @@ const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
 
 export function SkillsToolsSection() {
   return (
-    <section id="skills" className="relative py-20 sm:py-28 border-t border-line">
+    <section id="skills" className="relative scroll-mt-20 py-20 sm:py-28 border-t border-line">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="mb-14 max-w-xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted mb-3">
