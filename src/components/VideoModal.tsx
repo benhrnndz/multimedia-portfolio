@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ExternalLink, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import type { VideoProject } from "@/data/portfolio";
 import { getVideoEmbedUrl, getVideoSourceLabel } from "@/lib/video";
 
@@ -21,6 +21,12 @@ export function VideoModal({
   onClose,
   onNavigate,
 }: VideoModalProps) {
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+
+  useEffect(() => {
+    setIframeLoaded(false);
+  }, [project?.id]);
+
   const currentIndex = project
     ? playlist.findIndex((item) => item.id === project.id)
     : -1;
@@ -149,18 +155,31 @@ export function VideoModal({
                 <div
                   className={
                     isVertical
-                      ? "w-full max-w-[290px] aspect-[9/16] rounded-lg overflow-hidden bg-[#08080a]"
-                      : "w-full aspect-video bg-[#08080a]"
+                      ? "relative w-full max-w-[290px] aspect-[9/16] rounded-lg overflow-hidden bg-[#08080a]"
+                      : "relative w-full aspect-video bg-[#08080a]"
                   }
                 >
                   {embedUrl ? (
-                    <iframe
-                      src={embedUrl}
-                      title={project.title}
-                      className="w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                    />
+                    <>
+                      {!iframeLoaded && (
+                        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-[#08080a] text-[#8c8a84]">
+                          <Loader2 className="w-5 h-5 animate-spin text-[#d9a85b]" />
+                          <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
+                            Loading player
+                          </span>
+                        </div>
+                      )}
+                      <iframe
+                        src={embedUrl}
+                        title={project.title}
+                        onLoad={() => setIframeLoaded(true)}
+                        className={`relative z-10 w-full h-full transition-opacity duration-300 ${
+                          iframeLoaded ? "opacity-100" : "opacity-0"
+                        }`}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                      />
+                    </>
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-sm text-[#8c8a84] p-6">
                       Invalid video URL configured for this project.
