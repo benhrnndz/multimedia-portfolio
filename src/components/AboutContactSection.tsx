@@ -19,6 +19,7 @@ export function AboutContactSection() {
     email: "",
     projectType: "Long-Form YouTube / Real Estate / VSL (16:9)",
     message: "",
+    botcheck: false,
   });
 
   const handleCopyEmail = async () => {
@@ -36,6 +37,7 @@ export function AboutContactSection() {
     setErrorMsg("");
 
     if (profile.web3FormsAccessKey) {
+      if (formData.botcheck) return;
       setSubmitting(true);
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
@@ -44,16 +46,26 @@ export function AboutContactSection() {
           body: JSON.stringify({
             access_key: profile.web3FormsAccessKey,
             subject: `Portfolio Inquiry: ${formData.projectType} — ${formData.name}`,
-            ...formData,
+            name: formData.name,
+            email: formData.email,
+            scope: formData.projectType,
+            message: formData.message,
+            botcheck: formData.botcheck,
           }),
         });
-        if (!res.ok) throw new Error("Submission failed");
+        const data = (await res.json().catch(() => null)) as
+          | { success?: boolean; message?: string }
+          | null;
+        if (!res.ok || !data?.success) {
+          throw new Error(data?.message || "Submission failed");
+        }
         setSubmitted(true);
         setFormData({
           name: "",
           email: "",
           projectType: "Long-Form YouTube / Real Estate / VSL (16:9)",
           message: "",
+          botcheck: false,
         });
       } catch {
         setErrorMsg("Could not send right now. Please email me directly.");
@@ -74,7 +86,7 @@ export function AboutContactSection() {
   };
 
   return (
-    <section id="about" className="relative py-20 sm:py-28 border-t border-line">
+    <section id="about" className="relative scroll-mt-20 py-20 sm:py-28 border-t border-line">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
           {/* Left: Bio & Direct Channels */}
@@ -183,7 +195,7 @@ export function AboutContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.45, delay: 0.06, ease: EASE_OUT_EXPO }}
-            className="lg:col-span-7 rounded-xl border border-line bg-surface p-6 sm:p-8"
+            className="lg:col-span-7 scroll-mt-24 rounded-xl border border-line bg-surface p-6 sm:p-8"
           >
             <div className="mb-6">
               <h3 className="text-lg font-medium text-fg">
@@ -198,7 +210,9 @@ export function AboutContactSection() {
               <div className="rounded-lg border border-line bg-elevated p-6 space-y-2.5">
                 <div className="flex items-center gap-2 text-sm font-medium text-fg">
                   <CheckCircle2 className="w-4 h-4 text-accent" />
-                  <span>Message ready</span>
+                  <span>
+                    {profile.web3FormsAccessKey ? "Inquiry sent" : "Message ready"}
+                  </span>
                 </div>
                 <p className="text-xs sm:text-sm text-muted">
                   {profile.web3FormsAccessKey
@@ -215,6 +229,18 @@ export function AboutContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  checked={formData.botcheck}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, botcheck: e.target.checked }))
+                  }
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
