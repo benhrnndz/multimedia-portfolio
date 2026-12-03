@@ -8,7 +8,7 @@ const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
 
 export function ServicesSection() {
   return (
-    <section id="services" className="relative py-20 sm:py-28 border-t border-line">
+    <section id="services" className="relative scroll-mt-20 py-20 sm:py-28 border-t border-line">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14 items-end">
