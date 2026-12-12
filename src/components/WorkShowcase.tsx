@@ -40,8 +40,14 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
       formatTab === "all"
         ? PORTFOLIO.projects
         : PORTFOLIO.projects.filter((p) => p.format === formatTab);
-    const unique = Array.from(new Set(pool.map((p) => p.category)));
-    return ["All", ...unique];
+    const counts = new Map<string, number>();
+    for (const p of pool) {
+      counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
+    }
+    return [
+      { name: "All", count: pool.length },
+      ...Array.from(counts.entries()).map(([name, count]) => ({ name, count })),
+    ];
   }, [formatTab]);
 
   const handleFormatChange = (next: FormatTab) => {
@@ -133,17 +139,20 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
         {/* Minimal Category Tabs */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line pb-3 mb-12">
           {availableCategories.map((cat) => {
-            const isSelected = activeCategory === cat;
+            const isSelected = activeCategory === cat.name;
             return (
               <button
-                key={cat}
+                key={cat.name}
                 type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`relative pb-3 -mb-3 text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                onClick={() => setActiveCategory(cat.name)}
+                className={`relative pb-3 -mb-3 inline-flex items-baseline gap-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer ${
                   isSelected ? "text-fg" : "text-muted hover:text-fg-secondary"
                 }`}
               >
-                {cat}
+                <span>{cat.name}</span>
+                <span className="font-mono text-[10px] opacity-55 tabular-nums">
+                  {cat.count}
+                </span>
                 {isSelected && (
                   <motion.span
                     layoutId="category-underline"
