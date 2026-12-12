@@ -1,19 +1,29 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Copy, Check, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 
 const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
 
-interface AboutContactSectionProps {
-  selectedScope?: string;
+export interface InquiryPrefill {
+  scope: string;
+  message?: string;
+  nonce: number;
 }
 
-export function AboutContactSection({ selectedScope }: AboutContactSectionProps) {
+interface AboutContactSectionProps {
+  prefill?: InquiryPrefill;
+}
+
+export function AboutContactSection({ prefill }: AboutContactSectionProps) {
   const { profile, socials } = PORTFOLIO;
+  const messenger = socials.find((s) => s.label.toLowerCase() === "messenger");
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
+
   const [copied, setCopied] = useState(false);
+  const [highlighted, setHighlighted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -27,10 +37,25 @@ export function AboutContactSection({ selectedScope }: AboutContactSectionProps)
   });
 
   useEffect(() => {
-    if (!selectedScope) return;
+    if (!prefill) return;
     setSubmitted(false);
-    setFormData((prev) => ({ ...prev, projectType: selectedScope }));
-  }, [selectedScope]);
+    setFormData((prev) => ({
+      ...prev,
+      projectType: prefill.scope,
+      message: prefill.message !== undefined ? prefill.message : prev.message,
+    }));
+
+    setHighlighted(true);
+    const highlightTimer = window.setTimeout(() => setHighlighted(false), 1100);
+    const focusTimer = window.setTimeout(() => {
+      nameInputRef.current?.focus({ preventScroll: true });
+    }, 450);
+
+    return () => {
+      window.clearTimeout(highlightTimer);
+      window.clearTimeout(focusTimer);
+    };
+  }, [prefill]);
 
   const handleCopyEmail = async () => {
     try {
@@ -156,6 +181,25 @@ export function AboutContactSection({ selectedScope }: AboutContactSectionProps)
                 </button>
               </div>
 
+              {messenger && (
+                <a
+                  href={messenger.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group py-3.5 flex items-center justify-between gap-3"
+                >
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                      Direct Chat
+                    </p>
+                    <span className="text-sm text-fg group-hover:text-accent transition-colors">
+                      Message me on Messenger
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-accent transition-colors" />
+                </a>
+              )}
+
               {profile.bookingUrl && (
                 <a
                   href={profile.bookingUrl}
@@ -205,19 +249,34 @@ export function AboutContactSection({ selectedScope }: AboutContactSectionProps)
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.45, delay: 0.06, ease: EASE_OUT_EXPO }}
-            className="lg:col-span-7 scroll-mt-24 rounded-xl border border-line bg-surface p-6 sm:p-8"
+            className={`lg:col-span-7 scroll-mt-24 rounded-xl border bg-surface p-6 sm:p-8 transition-[border-color,box-shadow] duration-500 ${
+              highlighted
+                ? "border-accent shadow-[0_0_0_1px_var(--accent)]"
+                : "border-line"
+            }`}
           >
             <div className="mb-6">
-              <h3 className="text-lg font-medium text-fg">
-                Project or Hiring Inquiry
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg font-medium text-fg">
+                  Project or Hiring Inquiry
+                </h3>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  Replies within 24h
+                </span>
+              </div>
               <p className="mt-1 text-xs sm:text-sm text-muted">
-                Share your format, volume, and timeline. I reply within 24 hours.
+                Share your format, volume, and timeline—or reach out for freelance &amp; part-time roles.
               </p>
             </div>
 
             {submitted ? (
-              <div className="rounded-lg border border-line bg-elevated p-6 space-y-2.5">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
+                className="rounded-lg border border-line bg-elevated p-6 space-y-2.5"
+              >
                 <div className="flex items-center gap-2 text-sm font-medium text-fg">
                   <CheckCircle2 className="w-4 h-4 text-accent" />
                   <span>
@@ -226,7 +285,7 @@ export function AboutContactSection({ selectedScope }: AboutContactSectionProps)
                 </div>
                 <p className="text-xs sm:text-sm text-muted">
                   {profile.web3FormsAccessKey
-                    ? "Your inquiry has been sent. I'll get back to you shortly."
+                    ? "Your inquiry has been delivered to Ben. Expect a reply within 24 hours."
                     : "Your email client opened with your inquiry pre-filled."}
                 </p>
                 <button
@@ -236,7 +295,7 @@ export function AboutContactSection({ selectedScope }: AboutContactSectionProps)
                 >
                   Send another note
                 </button>
-              </div>
+              </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <input
@@ -251,6 +310,7 @@ export function AboutContactSection({ selectedScope }: AboutContactSectionProps)
                   autoComplete="off"
                   aria-hidden="true"
                 />
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
@@ -260,6 +320,7 @@ export function AboutContactSection({ selectedScope }: AboutContactSectionProps)
                       Name
                     </label>
                     <input
+                      ref={nameInputRef}
                       id="contact-name"
                       type="text"
                       required
@@ -353,7 +414,7 @@ export function AboutContactSection({ selectedScope }: AboutContactSectionProps)
 
                 {errorMsg && <p className="text-xs text-red-500">{errorMsg}</p>}
 
-                <div className="pt-1">
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="submit"
                     disabled={submitting}
@@ -361,6 +422,10 @@ export function AboutContactSection({ selectedScope }: AboutContactSectionProps)
                   >
                     {submitting ? "Sending..." : "Send inquiry"}
                   </button>
+
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                    Freelance · Part-Time · Remote
+                  </span>
                 </div>
               </form>
             )}
