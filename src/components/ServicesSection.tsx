@@ -91,14 +91,14 @@ export function ServicesSection({ onSelectScope }: ServicesSectionProps) {
                 <span className="text-xs text-muted lg:text-right">
                   {service.idealFor}
                 </span>
-                <a
-                  href="#contact"
+                <button
+                  type="button"
                   onClick={() => handleInquire(service.id)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-fg hover:text-accent transition-colors shrink-0"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-fg hover:text-accent transition-colors shrink-0 cursor-pointer"
                 >
                   Inquire
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                </button>
               </div>
             </motion.div>
           ))}
