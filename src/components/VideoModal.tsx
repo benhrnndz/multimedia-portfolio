@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ExternalLink, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { X, ExternalLink, ChevronLeft, ChevronRight, Loader2, ArrowUpRight } from "lucide-react";
 import type { VideoProject } from "@/data/portfolio";
 import { getVideoEmbedUrl, getVideoSourceLabel } from "@/lib/video";
 
@@ -11,6 +11,7 @@ interface VideoModalProps {
   playlist: VideoProject[];
   onClose: () => void;
   onNavigate: (next: VideoProject) => void;
+  onRequestSimilar: (project: VideoProject) => void;
 }
 
 const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
@@ -20,6 +21,7 @@ export function VideoModal({
   playlist,
   onClose,
   onNavigate,
+  onRequestSimilar,
 }: VideoModalProps) {
   const [iframeLoaded, setIframeLoaded] = useState(false);
 
@@ -236,19 +238,30 @@ export function VideoModal({
                 </div>
 
                 {/* Bottom Action */}
-                <div className="pt-4 border-t border-line flex items-center justify-between text-xs">
-                  <span className="hidden sm:inline font-mono text-[11px] text-muted">
-                    {hasMultiple ? "← / → to browse · Esc to close" : "Esc to close"}
-                  </span>
-                  <a
-                    href={project.youtubeUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-fg hover:text-accent transition-colors ml-auto"
+                <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => onRequestSimilar(project)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--btn-bg)] text-[var(--btn-fg)] px-4 py-2 text-xs font-medium hover:bg-[var(--btn-hover)] active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-out cursor-pointer"
                   >
-                    Watch on {sourceLabel}
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                    <span>Request a similar edit</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+
+                  <div className="flex items-center gap-4 ml-auto">
+                    <span className="hidden lg:inline font-mono text-[11px] text-muted">
+                      {hasMultiple ? "← / → browse · Esc close" : "Esc close"}
+                    </span>
+                    <a
+                      href={project.youtubeUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-muted hover:text-accent transition-colors"
+                    >
+                      Watch on {sourceLabel}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
