@@ -412,7 +412,7 @@ export const PORTFOLIO = {
       name: "DaVinci Resolve",
       code: "Dv",
       category: "Editing, Color & Audio",
-      role: "Primary suite for long-form edits, narrative films, node-based color grading, and Fairlight audio finishing.",
+      role: "Primary suite for long-form edits, narrative films, S-Log & Apple Log to Rec.709 color pipelines, node-based grading, and Fairlight audio finishing.",
     },
     {
       name: "CapCut Pro",
@@ -439,9 +439,9 @@ export const PORTFOLIO = {
         "9:16 framing, legible captions, and snappy beat-driven cuts tailored for YouTube Shorts, Reels, and TikTok.",
     },
     {
-      title: "Color Grading & Look Development",
+      title: "Color Grading & Log-to-Rec.709 Pipeline",
       description:
-        "Shot matching, natural skin tones, and cohesive cinematic color grading in DaVinci Resolve.",
+        "Converting Sony S-Log and Apple Log footage into balanced, graded Rec.709—with clean shot matching, natural skin tones, and cohesive cinematic looks in DaVinci Resolve.",
     },
     {
       title: "Sound Design & Vocal Clarity",
